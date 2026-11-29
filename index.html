@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LFS Hub — Key / Link Bypass</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #0d0f17;
+      color: #f3f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 480px;
+      background: #161926;
+      border: 1px solid #252a3d;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    h1 {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .sub {
+      font-size: 13px;
+      color: #9ca3af;
+      margin-bottom: 18px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #2b3147;
+      background: #0f121c;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      margin-bottom: 12px;
+    }
+
+    input:focus {
+      border-color: #6366f1;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #3b82f6;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background: #2563eb;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      word-break: break-all;
+      display: none;
+    }
+
+    .box.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .box.success {
+      display: block;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+    }
+
+    .copy-btn {
+      margin-top: 10px;
+      background: #1f2937;
+      font-size: 13px;
+      padding: 8px 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>LFS Hub — Key / Link Bypass</h1>
+    <p class="sub">Çözmek istediğin bağlantıyı aşağıya yapıştır.</p>
+
+    <input
+      id="urlInput"
+      type="url"
+      placeholder="https://auth.platorelay.com/..."
+      autocomplete="off"
+    />
+    <button id="solveBtn" type="button">Çöz</button>
+
+    <div id="outputBox" class="box"></div>
+    <button id="copyBtn" class="copy-btn" type="button" style="display: none;">Kopyala</button>
+  </div>
+
+  <script>
+    const urlInput = document.getElementById("urlInput");
+    const solveBtn = document.getElementById("solveBtn");
+    const outputBox = document.getElementById("outputBox");
+    const copyBtn = document.getElementById("copyBtn");
+
+    let lastValue = "";
+
+    function showError(msg) {
+      outputBox.className = "box error";
+      outputBox.textContent = msg;
+      copyBtn.style.display = "none";
+    }
+
+    function showSuccess(val) {
+      const text = typeof val === "string" ? val : JSON.stringify(val, null, 2);
+      lastValue = text;
+      outputBox.className = "box success";
+      outputBox.textContent = text;
+      copyBtn.style.display = "block";
+    }
+
+    solveBtn.addEventListener("click", async () => {
+      const targetUrl = urlInput.value.trim();
+      if (!targetUrl) {
+        return showError("Önce bir link yapıştır.");
+      }
+
+      solveBtn.disabled = true;
+      solveBtn.textContent = "Çözülüyor...";
+      copyBtn.style.display = "none";
+      outputBox.className = "box";
+
+      try {
+        const res = await fetch("/api/bypass", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: targetUrl })
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          return showError(data.error || `Hata oluştu (${res.status}).`);
+        }
+
+        showSuccess(data.result);
+      } catch (err) {
+        showError("Bağlantı hatası: " + err.message);
+      } finally {
+        solveBtn.disabled = false;
+        solveBtn.textContent = "Çöz";
+      }
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      if (!lastValue) return;
+      await navigator.clipboard.writeText(lastValue);
+      copyBtn.textContent = "Kopyalandı!";
+      setTimeout(() => {
+        copyBtn.textContent = "Kopyala";
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
