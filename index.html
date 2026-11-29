@@ -30,7 +30,7 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 50% 35%, rgba(139, 92, 246, 0.14), transparent 55%),
+        radial-gradient(circle at 50% 30%, rgba(139, 92, 246, 0.15), transparent 55%),
         var(--bg-main);
       color: var(--white);
       overflow-x: hidden;
@@ -65,29 +65,25 @@
     .brand-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
       color: var(--white);
       cursor: pointer;
     }
 
     .brand-logo-wrap {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: #000000;
-      border: 1px solid rgba(168, 85, 247, 0.45);
+      width: 44px;
+      height: 44px;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      box-shadow: 0 0 18px rgba(168, 85, 247, 0.25);
     }
 
     .brand-logo-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: none;
     }
 
@@ -101,17 +97,11 @@
       color: var(--purple-bright);
     }
 
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
     .nav-links {
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .nav-item {
@@ -150,30 +140,6 @@
       color: var(--muted);
     }
 
-    .social-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .social-chip {
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--white);
-      background: rgba(168, 85, 247, 0.14);
-      border: 1px solid rgba(192, 132, 252, 0.4);
-      padding: 7px 12px;
-      border-radius: 9px;
-      transition: all 0.15s ease;
-    }
-
-    .social-chip:hover {
-      background: linear-gradient(135deg, var(--purple-bright), #6d28d9);
-      border-color: var(--white);
-      transform: translateY(-1px);
-    }
-
     /* Center Hero & Tool Container */
     .main-stage {
       position: relative;
@@ -182,8 +148,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 36px 20px;
+      justify-content: flex-start;
+      padding: 78px 20px 100px;
       text-align: center;
     }
 
@@ -194,35 +160,6 @@
       line-height: 1.15;
       color: var(--purple-bright);
       text-shadow: 0 0 35px rgba(168, 85, 247, 0.35);
-      margin-bottom: 10px;
-    }
-
-    .hero-subtitle {
-      font-size: clamp(20px, 3vw, 34px);
-      font-weight: 500;
-      color: var(--white);
-      line-height: 1.25;
-      margin-bottom: 28px;
-    }
-
-    .hero-cta {
-      padding: 12px 26px;
-      border-radius: 10px;
-      border: 1px solid rgba(192, 132, 252, 0.45);
-      background: rgba(16, 11, 29, 0.85);
-      color: var(--white);
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
-      transition: all 0.15s ease;
-    }
-
-    .hero-cta:hover {
-      background: linear-gradient(135deg, var(--purple-bright), #6d28d9);
-      border-color: var(--white);
-      transform: translateY(-1px);
-      box-shadow: 0 10px 28px var(--purple-glow);
     }
 
     /* Active Section Box */
@@ -372,6 +309,37 @@
       border-color: var(--purple-bright);
     }
 
+    /* Bottom Right Social Buttons */
+    .bottom-right {
+      position: fixed;
+      bottom: 22px;
+      right: 26px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 20;
+    }
+
+    .social-chip {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--white);
+      background: rgba(15, 11, 28, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(192, 132, 252, 0.45);
+      padding: 9px 15px;
+      border-radius: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .social-chip:hover {
+      background: linear-gradient(135deg, var(--purple-bright), #6d28d9);
+      border-color: var(--white);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px var(--purple-glow);
+    }
+
     @media (max-width: 860px) {
       .navbar {
         height: auto;
@@ -380,8 +348,18 @@
         align-items: flex-start;
       }
 
+      .main-stage {
+        padding-top: 48px;
+      }
+
       .input-row {
         flex-direction: column;
+      }
+
+      .bottom-right {
+        position: static;
+        justify-content: center;
+        padding: 18px 16px 26px;
       }
     }
   </style>
@@ -393,8 +371,7 @@
     <div class="brand-left" id="homeBrand">
       <div class="brand-logo-wrap">
         <img id="customLogoImg" alt="LFS Logo" />
-        <svg id="defaultLfsSvg" viewBox="0 0 120 120" width="36" height="36" aria-hidden="true">
-          <rect width="120" height="120" fill="#000000" />
+        <svg id="defaultLfsSvg" viewBox="0 0 120 120" width="40" height="40" aria-hidden="true">
           <text
             x="60"
             y="73"
@@ -424,37 +401,27 @@
       <div class="brand-title">LFS<span>Hub</span></div>
     </div>
 
-    <div class="nav-right">
-      <div class="nav-links">
-        <button class="nav-item" data-panel="bypass" type="button">Bypass</button>
-        <button class="nav-item" data-panel="soon1" type="button">
-          <span>Soon</span>
-          <span class="soon-pill">Soon</span>
-        </button>
-        <button class="nav-item" data-panel="soon2" type="button">
-          <span>Soon</span>
-          <span class="soon-pill">Soon</span>
-        </button>
-        <button class="nav-item" data-panel="soon3" type="button">
-          <span>Soon</span>
-          <span class="soon-pill">Soon</span>
-        </button>
-      </div>
-
-      <div class="social-group">
-        <a class="social-chip" id="discordLink" href="https://discord.gg/" target="_blank" rel="noopener noreferrer">Discord</a>
-        <a class="social-chip" id="tiktokLink" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok</a>
-        <a class="social-chip" id="gmailLink" href="mailto:example@gmail.com">Gmail</a>
-      </div>
+    <div class="nav-links">
+      <button class="nav-item" data-panel="bypass" type="button">Delta Bypass</button>
+      <button class="nav-item" data-panel="soon1" type="button">
+        <span>Soon</span>
+        <span class="soon-pill">Soon</span>
+      </button>
+      <button class="nav-item" data-panel="soon2" type="button">
+        <span>Soon</span>
+        <span class="soon-pill">Soon</span>
+      </button>
+      <button class="nav-item" data-panel="soon3" type="button">
+        <span>Soon</span>
+        <span class="soon-pill">Soon</span>
+      </button>
     </div>
   </nav>
 
   <main class="main-stage">
-    <h1 class="hero-title">Fast Keys &amp; Links.</h1>
-    <p class="hero-subtitle">LFSHub right at your fingertips.</p>
-    <button class="hero-cta" id="openBypassCta" type="button">Open Bypass</button>
+    <h1 class="hero-title">Scripts &amp; Executors</h1>
 
-    <!-- Bypass Panel -->
+    <!-- Delta Bypass Panel -->
     <section class="tool-panel" id="panel-bypass">
       <div class="panel-top">
         <h2 class="panel-heading">Delta Bypass</h2>
@@ -503,16 +470,22 @@
     </section>
   </main>
 
+  <div class="bottom-right">
+    <a class="social-chip" id="discordLink" href="https://discord.gg/" target="_blank" rel="noopener noreferrer">Discord</a>
+    <a class="social-chip" id="tiktokLink" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok</a>
+    <a class="social-chip" id="instagramLink" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+  </div>
+
   <script>
     // Links & Optional External Logo URL
     const DISCORD_URL = "https://discord.gg/";
     const TIKTOK_URL = "https://www.tiktok.com/";
-    const GMAIL_ADDRESS = "example@gmail.com";
-    const LOGO_IMG_URL = ""; // İstersen kendi logo URL'ini buraya yazabilirsin
+    const INSTAGRAM_URL = "https://www.instagram.com/";
+    const LOGO_IMG_URL = "";
 
     document.getElementById("discordLink").href = DISCORD_URL;
     document.getElementById("tiktokLink").href = TIKTOK_URL;
-    document.getElementById("gmailLink").href = `mailto:${GMAIL_ADDRESS}`;
+    document.getElementById("instagramLink").href = INSTAGRAM_URL;
 
     if (LOGO_IMG_URL) {
       const imgEl = document.getElementById("customLogoImg");
@@ -599,7 +572,6 @@
     // Panel Navigation
     const navItems = document.querySelectorAll(".nav-item");
     const panels = document.querySelectorAll(".tool-panel");
-    const openBypassCta = document.getElementById("openBypassCta");
     const homeBrand = document.getElementById("homeBrand");
 
     function openPanel(name) {
@@ -620,7 +592,6 @@
       btn.addEventListener("click", () => openPanel(btn.dataset.panel));
     });
 
-    openBypassCta.addEventListener("click", () => openPanel("bypass"));
     homeBrand.addEventListener("click", () => {
       navItems.forEach((n) => n.classList.remove("active"));
       panels.forEach((p) => p.classList.remove("active"));
