@@ -6,13 +6,14 @@
   <title>LFSHub</title>
   <style>
     :root {
-      --bg-main: #08060e;
-      --bg-input: #0f0b1c;
+      --bg-main: #090710;
+      --bg-nav: rgba(13, 10, 24, 0.85);
+      --bg-card: rgba(18, 13, 34, 0.92);
+      --bg-input: #0b0814;
       --border: #2c204b;
       --purple: #8b5cf6;
       --purple-bright: #a855f7;
-      --purple-soft: rgba(168, 85, 247, 0.16);
-      --purple-glow: rgba(139, 92, 246, 0.28);
+      --purple-glow: rgba(168, 85, 247, 0.35);
       --white: #ffffff;
       --muted: #b5aec9;
       --error-bg: rgba(244, 63, 94, 0.14);
@@ -29,135 +30,253 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 20% 18%, rgba(139, 92, 246, 0.2), transparent 42%),
-        radial-gradient(circle at 82% 82%, rgba(168, 85, 247, 0.16), transparent 45%),
+        radial-gradient(circle at 50% 35%, rgba(139, 92, 246, 0.14), transparent 55%),
         var(--bg-main);
       color: var(--white);
-      display: flex;
-      flex-direction: column;
-      position: relative;
       overflow-x: hidden;
+      position: relative;
     }
 
-    /* Top Center LFSHub Header */
-    .top-header {
-      width: 100%;
-      padding-top: 38px;
-      padding-bottom: 16px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .lfshub-logo {
-      font-size: 46px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      line-height: 1;
-      color: var(--white);
-      text-shadow: 0 0 28px rgba(168, 85, 247, 0.5);
-      user-select: none;
-    }
-
-    .lfshub-logo span {
-      color: var(--purple-bright);
-    }
-
-    /* Left Menu (No outer box) */
-    .sidebar {
+    #bgCanvas {
       position: fixed;
-      top: 120px;
-      left: 26px;
-      width: 210px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      z-index: 10;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
     }
 
-    .menu-btn {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 11px;
-      border: 1px solid transparent;
-      background: rgba(16, 11, 29, 0.65);
-      backdrop-filter: blur(8px);
-      color: var(--muted);
-      font-size: 15px;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
+    /* Top Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 68px;
+      padding: 0 28px;
+      background: var(--bg-nav);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.18);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--white);
+      cursor: pointer;
+    }
+
+    .brand-logo-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: #000000;
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.25);
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-title span {
+      color: var(--purple-bright);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-item {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       transition: all 0.15s ease;
     }
 
-    .menu-btn:hover {
-      background: rgba(168, 85, 247, 0.14);
-      border-color: rgba(168, 85, 247, 0.3);
+    .nav-item:hover {
       color: var(--white);
+      background: rgba(168, 85, 247, 0.12);
     }
 
-    .menu-btn.active {
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.3), rgba(109, 40, 217, 0.22));
-      border-color: rgba(192, 132, 252, 0.6);
+    .nav-item.active {
       color: var(--white);
-      box-shadow: 0 6px 20px var(--purple-glow);
+      background: rgba(168, 85, 247, 0.22);
+      border-color: rgba(192, 132, 252, 0.5);
     }
 
-    .soon-tag {
-      font-size: 10px;
+    .soon-pill {
+      font-size: 9px;
       font-weight: 700;
-      letter-spacing: 0.5px;
       text-transform: uppercase;
-      padding: 2px 7px;
+      padding: 2px 6px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.08);
       color: var(--muted);
     }
 
-    /* Center Area (Hidden until a menu item is clicked) */
-    .center-area {
-      flex: 1;
-      width: 100%;
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 24px 20px 90px;
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .center-area.visible {
+    .social-group {
       display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .page {
+    .social-chip {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--white);
+      background: rgba(168, 85, 247, 0.14);
+      border: 1px solid rgba(192, 132, 252, 0.4);
+      padding: 7px 12px;
+      border-radius: 9px;
+      transition: all 0.15s ease;
+    }
+
+    .social-chip:hover {
+      background: linear-gradient(135deg, var(--purple-bright), #6d28d9);
+      border-color: var(--white);
+      transform: translateY(-1px);
+    }
+
+    /* Center Hero & Tool Container */
+    .main-stage {
+      position: relative;
+      z-index: 10;
+      min-height: calc(100vh - 68px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 20px;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 5vw, 54px);
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      line-height: 1.15;
+      color: var(--purple-bright);
+      text-shadow: 0 0 35px rgba(168, 85, 247, 0.35);
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(20px, 3vw, 34px);
+      font-weight: 500;
+      color: var(--white);
+      line-height: 1.25;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta {
+      padding: 12px 26px;
+      border-radius: 10px;
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      background: rgba(16, 11, 29, 0.85);
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+      transition: all 0.15s ease;
+    }
+
+    .hero-cta:hover {
+      background: linear-gradient(135deg, var(--purple-bright), #6d28d9);
+      border-color: var(--white);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px var(--purple-glow);
+    }
+
+    /* Active Section Box */
+    .tool-panel {
       display: none;
-      background: rgba(20, 15, 36, 0.85);
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
+      width: 100%;
+      max-width: 580px;
+      margin-top: 28px;
       padding: 24px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
       backdrop-filter: blur(12px);
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.65);
+      text-align: left;
     }
 
-    .page.active {
+    .tool-panel.active {
       display: block;
     }
 
-    .page-title {
-      font-size: 20px;
+    .panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .panel-heading {
+      font-size: 18px;
       font-weight: 700;
-      margin-bottom: 6px;
       color: var(--white);
     }
 
-    .page-sub {
+    .close-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      color: var(--white);
+      border-color: var(--purple-bright);
+    }
+
+    .panel-desc {
       font-size: 13px;
       color: var(--muted);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .input-row {
@@ -174,11 +293,6 @@
       color: var(--white);
       font-size: 14px;
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    input[type="url"]::placeholder {
-      color: #6d6585;
     }
 
     input[type="url"]:focus {
@@ -186,7 +300,7 @@
       box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.22);
     }
 
-    .solve-btn {
+    .bypass-btn {
       padding: 12px 22px;
       border: none;
       border-radius: 10px;
@@ -195,19 +309,11 @@
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 6px 20px var(--purple-glow);
-      transition: transform 0.12s ease, filter 0.15s ease;
     }
 
-    .solve-btn:hover:not(:disabled) {
-      filter: brightness(1.1);
-      transform: translateY(-1px);
-    }
-
-    .solve-btn:disabled {
+    .bypass-btn:disabled {
       opacity: 0.55;
       cursor: not-allowed;
-      transform: none;
     }
 
     .output-box {
@@ -222,7 +328,7 @@
 
     .output-box.success {
       display: block;
-      background: var(--purple-soft);
+      background: rgba(168, 85, 247, 0.16);
       border: 1px solid rgba(192, 132, 252, 0.5);
       color: var(--white);
     }
@@ -234,11 +340,11 @@
       color: #fecdd3;
     }
 
-    .output-tag {
+    .output-label {
       font-size: 11px;
       font-weight: 700;
       color: #e9d5ff;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .action-bar {
@@ -264,105 +370,97 @@
 
     .sec-btn:hover {
       border-color: var(--purple-bright);
-      background: rgba(168, 85, 247, 0.14);
     }
 
-    .soon-text {
-      color: var(--muted);
-      font-size: 14px;
-      text-align: center;
-      padding: 12px 0;
-    }
-
-    /* Bottom Right Social / Contact Buttons */
-    .bottom-right {
-      position: fixed;
-      bottom: 24px;
-      right: 26px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      z-index: 10;
-    }
-
-    .social-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 18px;
-      border-radius: 11px;
-      border: 1.5px solid rgba(192, 132, 252, 0.5);
-      background: rgba(15, 11, 28, 0.85);
-      backdrop-filter: blur(8px);
-      color: var(--white);
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-      letter-spacing: 0.2px;
-      transition: all 0.15s ease;
-    }
-
-    .social-btn:hover {
-      background: linear-gradient(135deg, var(--purple-bright), #6d28d9);
-      border-color: var(--white);
-      transform: translateY(-2px);
-    }
-
-    @media (max-width: 820px) {
-      .sidebar {
-        position: static;
-        width: 100%;
-        flex-direction: row;
-        justify-content: center;
-        flex-wrap: wrap;
-        padding: 10px 16px;
-      }
-
-      .menu-btn {
-        width: auto;
-        gap: 8px;
+    @media (max-width: 860px) {
+      .navbar {
+        height: auto;
+        padding: 12px 16px;
+        flex-direction: column;
+        align-items: flex-start;
       }
 
       .input-row {
         flex-direction: column;
       }
-
-      .bottom-right {
-        position: static;
-        justify-content: center;
-        padding: 16px;
-        margin-top: auto;
-      }
     }
   </style>
 </head>
 <body>
-  <header class="top-header">
-    <div class="lfshub-logo">LFS<span>Hub</span></div>
-  </header>
+  <canvas id="bgCanvas"></canvas>
 
-  <aside class="sidebar">
-    <button class="menu-btn" data-page="delta" type="button">
-      <span>delta bypass</span>
-    </button>
-    <button class="menu-btn" data-page="soon1" type="button">
-      <span>Soon</span>
-      <span class="soon-tag">Soon</span>
-    </button>
-    <button class="menu-btn" data-page="soon2" type="button">
-      <span>Soon</span>
-      <span class="soon-tag">Soon</span>
-    </button>
-    <button class="menu-btn" data-page="soon3" type="button">
-      <span>Soon</span>
-      <span class="soon-tag">Soon</span>
-    </button>
-  </aside>
+  <nav class="navbar">
+    <div class="brand-left" id="homeBrand">
+      <div class="brand-logo-wrap">
+        <img id="customLogoImg" alt="LFS Logo" />
+        <svg id="defaultLfsSvg" viewBox="0 0 120 120" width="36" height="36" aria-hidden="true">
+          <rect width="120" height="120" fill="#000000" />
+          <text
+            x="60"
+            y="73"
+            text-anchor="middle"
+            fill="#ffffff"
+            font-size="40"
+            font-weight="900"
+            font-family="Arial Black, Segoe UI, sans-serif"
+            letter-spacing="-1"
+          >LFS</text>
+          <path
+            d="M 102 36 C 72 18, 22 26, 18 52 C 14 78, 56 98, 94 86"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="7"
+            stroke-linecap="round"
+          />
+          <path
+            d="M 96 42 C 70 28, 28 34, 25 54 C 22 74, 58 90, 90 80"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+      <div class="brand-title">LFS<span>Hub</span></div>
+    </div>
 
-  <main class="center-area" id="centerArea">
-    <section class="page" id="page-delta">
-      <h1 class="page-title">delta bypass</h1>
-      <p class="page-sub">Paste your link below to get your key or destination.</p>
+    <div class="nav-right">
+      <div class="nav-links">
+        <button class="nav-item" data-panel="bypass" type="button">Bypass</button>
+        <button class="nav-item" data-panel="soon1" type="button">
+          <span>Soon</span>
+          <span class="soon-pill">Soon</span>
+        </button>
+        <button class="nav-item" data-panel="soon2" type="button">
+          <span>Soon</span>
+          <span class="soon-pill">Soon</span>
+        </button>
+        <button class="nav-item" data-panel="soon3" type="button">
+          <span>Soon</span>
+          <span class="soon-pill">Soon</span>
+        </button>
+      </div>
+
+      <div class="social-group">
+        <a class="social-chip" id="discordLink" href="https://discord.gg/" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a class="social-chip" id="tiktokLink" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a class="social-chip" id="gmailLink" href="mailto:example@gmail.com">Gmail</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main-stage">
+    <h1 class="hero-title">Fast Keys &amp; Links.</h1>
+    <p class="hero-subtitle">LFSHub right at your fingertips.</p>
+    <button class="hero-cta" id="openBypassCta" type="button">Open Bypass</button>
+
+    <!-- Bypass Panel -->
+    <section class="tool-panel" id="panel-bypass">
+      <div class="panel-top">
+        <h2 class="panel-heading">Delta Bypass</h2>
+        <button class="close-btn" data-close type="button">Close</button>
+      </div>
+      <p class="panel-desc">Paste your link below to resolve your key or target URL.</p>
       <div class="input-row">
         <input
           id="urlInput"
@@ -370,9 +468,8 @@
           placeholder="https://auth.platorelay.com/..."
           autocomplete="off"
         />
-        <button class="solve-btn" id="solveBtn" type="button">Bypass</button>
+        <button class="bypass-btn" id="solveBtn" type="button">Bypass</button>
       </div>
-
       <div class="output-box" id="outputBox"></div>
       <div class="action-bar" id="actionBar">
         <button class="sec-btn" id="copyBtn" type="button">Copy</button>
@@ -380,63 +477,170 @@
       </div>
     </section>
 
-    <section class="page" id="page-soon1">
-      <p class="soon-text">Soon...</p>
+    <!-- Soon Panels -->
+    <section class="tool-panel" id="panel-soon1">
+      <div class="panel-top">
+        <h2 class="panel-heading">Soon</h2>
+        <button class="close-btn" data-close type="button">Close</button>
+      </div>
+      <p class="panel-desc">This LFSHub module is coming soon.</p>
     </section>
 
-    <section class="page" id="page-soon2">
-      <p class="soon-text">Soon...</p>
+    <section class="tool-panel" id="panel-soon2">
+      <div class="panel-top">
+        <h2 class="panel-heading">Soon</h2>
+        <button class="close-btn" data-close type="button">Close</button>
+      </div>
+      <p class="panel-desc">This LFSHub module is coming soon.</p>
     </section>
 
-    <section class="page" id="page-soon3">
-      <p class="soon-text">Soon...</p>
+    <section class="tool-panel" id="panel-soon3">
+      <div class="panel-top">
+        <h2 class="panel-heading">Soon</h2>
+        <button class="close-btn" data-close type="button">Close</button>
+      </div>
+      <p class="panel-desc">This LFSHub module is coming soon.</p>
     </section>
   </main>
 
-  <div class="bottom-right">
-    <a class="social-btn" id="discordBtn" href="https://discord.gg/" target="_blank" rel="noopener noreferrer">Discord</a>
-    <a class="social-btn" id="tiktokBtn" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok</a>
-    <a class="social-btn" id="gmailBtn" href="mailto:example@gmail.com">Gmail</a>
-  </div>
-
   <script>
+    // Links & Optional External Logo URL
     const DISCORD_URL = "https://discord.gg/";
     const TIKTOK_URL = "https://www.tiktok.com/";
     const GMAIL_ADDRESS = "example@gmail.com";
+    const LOGO_IMG_URL = ""; // İstersen kendi logo URL'ini buraya yazabilirsin
 
-    document.getElementById("discordBtn").href = DISCORD_URL;
-    document.getElementById("tiktokBtn").href = TIKTOK_URL;
-    document.getElementById("gmailBtn").href = `mailto:${GMAIL_ADDRESS}`;
+    document.getElementById("discordLink").href = DISCORD_URL;
+    document.getElementById("tiktokLink").href = TIKTOK_URL;
+    document.getElementById("gmailLink").href = `mailto:${GMAIL_ADDRESS}`;
 
-    const menuButtons = document.querySelectorAll(".menu-btn");
-    const pages = document.querySelectorAll(".page");
-    const centerArea = document.getElementById("centerArea");
+    if (LOGO_IMG_URL) {
+      const imgEl = document.getElementById("customLogoImg");
+      const svgEl = document.getElementById("defaultLfsSvg");
+      imgEl.src = LOGO_IMG_URL;
+      imgEl.onload = () => {
+        imgEl.style.display = "block";
+        svgEl.style.display = "none";
+      };
+    }
+
+    // Animated Constellation Lines Background
+    const canvas = document.getElementById("bgCanvas");
+    const ctx = canvas.getContext("2d");
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+    const mouse = { x: width / 2, y: height / 2, active: false };
+
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.active = true;
+    });
+
+    const nodeCount = Math.min(75, Math.floor((width * height) / 22000));
+    const nodes = Array.from({ length: Math.max(35, nodeCount) }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.55,
+      vy: (Math.random() - 0.5) * 0.55,
+      r: Math.random() * 1.8 + 1.2
+    }));
+
+    function drawNetwork() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+
+        if (a.x < 0 || a.x > width) a.vx *= -1;
+        if (a.y < 0 || a.y > height) a.vy *= -1;
+
+        if (mouse.active) {
+          const dxm = mouse.x - a.x;
+          const dym = mouse.y - a.y;
+          const distM = Math.hypot(dxm, dym);
+          if (distM < 150) {
+            a.x += dxm * 0.003;
+            a.y += dym * 0.003;
+          }
+        }
+
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(192, 132, 252, 0.55)";
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < 135) {
+            const alpha = (1 - dist / 135) * 0.25;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(168, 85, 247, ${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(drawNetwork);
+    }
+    drawNetwork();
+
+    // Panel Navigation
+    const navItems = document.querySelectorAll(".nav-item");
+    const panels = document.querySelectorAll(".tool-panel");
+    const openBypassCta = document.getElementById("openBypassCta");
+    const homeBrand = document.getElementById("homeBrand");
+
+    function openPanel(name) {
+      const target = document.getElementById("panel-" + name);
+      const isAlreadyOpen = target && target.classList.contains("active");
+
+      navItems.forEach((n) => n.classList.remove("active"));
+      panels.forEach((p) => p.classList.remove("active"));
+
+      if (!target || isAlreadyOpen) return;
+
+      target.classList.add("active");
+      const matchedNav = document.querySelector(`.nav-item[data-panel="${name}"]`);
+      if (matchedNav) matchedNav.classList.add("active");
+    }
+
+    navItems.forEach((btn) => {
+      btn.addEventListener("click", () => openPanel(btn.dataset.panel));
+    });
+
+    openBypassCta.addEventListener("click", () => openPanel("bypass"));
+    homeBrand.addEventListener("click", () => {
+      navItems.forEach((n) => n.classList.remove("active"));
+      panels.forEach((p) => p.classList.remove("active"));
+    });
+
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        navItems.forEach((n) => n.classList.remove("active"));
+        panels.forEach((p) => p.classList.remove("active"));
+      });
+    });
+
+    // Bypass Logic
     const urlInput = document.getElementById("urlInput");
     const solveBtn = document.getElementById("solveBtn");
     const outputBox = document.getElementById("outputBox");
     const actionBar = document.getElementById("actionBar");
     const copyBtn = document.getElementById("copyBtn");
     const clearBtn = document.getElementById("clearBtn");
-
     let lastResult = "";
-
-    menuButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const isAlreadyActive = btn.classList.contains("active");
-
-        menuButtons.forEach((b) => b.classList.remove("active"));
-        pages.forEach((p) => p.classList.remove("active"));
-
-        if (isAlreadyActive) {
-          centerArea.classList.remove("visible");
-          return;
-        }
-
-        btn.classList.add("active");
-        centerArea.classList.add("visible");
-        document.getElementById("page-" + btn.dataset.page).classList.add("active");
-      });
-    });
 
     function escapeHtml(str) {
       return String(str)
@@ -448,7 +652,7 @@
 
     function showError(msg) {
       outputBox.className = "output-box error";
-      outputBox.innerHTML = `<div class="output-tag">ERROR</div>${escapeHtml(msg)}`;
+      outputBox.innerHTML = `<div class="output-label">ERROR</div>${escapeHtml(msg)}`;
       actionBar.classList.remove("show");
       lastResult = "";
     }
@@ -458,15 +662,13 @@
       lastResult = text;
       const meta = elapsed ? `SUCCESS • ${elapsed}ms` : "SUCCESS";
       outputBox.className = "output-box success";
-      outputBox.innerHTML = `<div class="output-tag">${meta}</div>${escapeHtml(text)}`;
+      outputBox.innerHTML = `<div class="output-label">${meta}</div>${escapeHtml(text)}`;
       actionBar.classList.add("show");
     }
 
-    async function handleBypass() {
+    async function runBypass() {
       const targetUrl = urlInput.value.trim();
-      if (!targetUrl) {
-        return showError("Please enter a link first.");
-      }
+      if (!targetUrl) return showError("Please enter a link first.");
 
       solveBtn.disabled = true;
       solveBtn.textContent = "Bypassing...";
@@ -495,9 +697,9 @@
       }
     }
 
-    solveBtn.addEventListener("click", handleBypass);
+    solveBtn.addEventListener("click", runBypass);
     urlInput.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") handleBypass();
+      if (e.key === "Enter") runBypass();
     });
 
     copyBtn.addEventListener("click", async () => {
