@@ -7,8 +7,8 @@
   <style>
     :root {
       --bg-main: #090710;
-      --bg-nav: rgba(13, 10, 24, 0.85);
-      --bg-card: rgba(18, 13, 34, 0.92);
+      --bg-nav: rgba(13, 10, 24, 0.9);
+      --bg-card: rgba(18, 13, 34, 0.94);
       --bg-input: #0b0814;
       --border: #2c204b;
       --purple: #8b5cf6;
@@ -25,22 +25,25 @@
       margin: 0;
       padding: 0;
       font-family: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      min-height: 100vh;
+      min-height: 100dvh;
       background:
         radial-gradient(circle at 50% 30%, rgba(139, 92, 246, 0.15), transparent 55%),
         var(--bg-main);
       color: var(--white);
       overflow-x: hidden;
       position: relative;
+      display: flex;
+      flex-direction: column;
     }
 
     @keyframes screenIn {
       from {
         opacity: 0;
-        transform: translateY(16px) scale(0.985);
+        transform: translateY(14px) scale(0.985);
       }
       to {
         opacity: 1;
@@ -51,7 +54,7 @@
     @keyframes navDropIn {
       from {
         opacity: 0;
-        transform: translateY(-14px);
+        transform: translateY(-12px);
       }
       to {
         opacity: 1;
@@ -85,15 +88,15 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      height: 68px;
-      padding: 0 28px;
+      min-height: 68px;
+      padding: 10px 28px;
       background: var(--bg-nav);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(168, 85, 247, 0.18);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       animation: navDropIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
@@ -104,11 +107,12 @@
       text-decoration: none;
       color: var(--white);
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .brand-logo-wrap {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -140,10 +144,10 @@
     }
 
     .nav-item {
-      background: transparent;
-      border: 1px solid transparent;
+      background: rgba(18, 13, 34, 0.55);
+      border: 1px solid rgba(168, 85, 247, 0.16);
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
       padding: 7px 12px;
       border-radius: 9px;
@@ -156,13 +160,13 @@
 
     .nav-item:hover {
       color: var(--white);
-      background: rgba(168, 85, 247, 0.12);
+      background: rgba(168, 85, 247, 0.14);
     }
 
     .nav-item.active {
       color: var(--white);
-      background: rgba(168, 85, 247, 0.22);
-      border-color: rgba(192, 132, 252, 0.5);
+      background: rgba(168, 85, 247, 0.24);
+      border-color: rgba(192, 132, 252, 0.55);
     }
 
     .soon-pill {
@@ -179,17 +183,19 @@
     .main-stage {
       position: relative;
       z-index: 10;
-      min-height: calc(100vh - 68px);
+      flex: 1;
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-start;
-      padding: 78px 20px 100px;
+      justify-content: center;
+      padding: 44px 18px 90px;
     }
 
     /* Home Screen */
     .home-screen {
       width: 100%;
+      max-width: 680px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -202,9 +208,9 @@
     }
 
     .hero-title {
-      font-size: clamp(32px, 5vw, 54px);
+      font-size: clamp(28px, 7vw, 54px);
       font-weight: 800;
-      letter-spacing: -0.8px;
+      letter-spacing: -0.6px;
       line-height: 1.15;
       color: var(--purple-bright);
       text-shadow: 0 0 35px rgba(168, 85, 247, 0.35);
@@ -212,11 +218,12 @@
     }
 
     .hero-caption {
-      font-size: clamp(14px, 1.8vw, 17px);
+      font-size: clamp(14px, 3.8vw, 17px);
       font-weight: 400;
       color: var(--muted);
-      max-width: 540px;
-      line-height: 1.5;
+      max-width: 520px;
+      line-height: 1.55;
+      padding: 0 6px;
     }
 
     .hero-caption .bold-clean-tools {
@@ -230,15 +237,14 @@
       display: none;
       width: 100%;
       max-width: 600px;
-      margin-top: 12px;
-      padding: 26px;
+      padding: 22px;
       border-radius: 16px;
       background: var(--bg-card);
       border: 1.5px solid var(--border);
       backdrop-filter: blur(12px);
       box-shadow: 0 24px 65px rgba(0, 0, 0, 0.65);
       text-align: left;
-      animation: screenIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: screenIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .screen-view.active {
@@ -249,21 +255,22 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
     .screen-heading {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 700;
       color: var(--white);
     }
 
     .back-btn {
-      background: transparent;
+      background: rgba(11, 8, 20, 0.8);
       border: 1px solid var(--border);
       color: var(--muted);
       border-radius: 8px;
-      padding: 5px 12px;
+      padding: 6px 12px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
@@ -278,7 +285,8 @@
     .screen-desc {
       font-size: 13px;
       color: var(--muted);
-      margin-bottom: 16px;
+      margin-bottom: 15px;
+      line-height: 1.45;
     }
 
     .input-row {
@@ -288,6 +296,7 @@
 
     input[type="url"] {
       flex: 1;
+      min-width: 0;
       padding: 12px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
@@ -311,6 +320,7 @@
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .bypass-btn:disabled {
@@ -324,7 +334,8 @@
       border-radius: 11px;
       font-size: 13px;
       line-height: 1.5;
-      word-break: break-all;
+      word-break: break-word;
+      overflow-wrap: anywhere;
       display: none;
     }
 
@@ -353,6 +364,7 @@
       margin-top: 10px;
       display: none;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .action-bar.show {
@@ -374,12 +386,25 @@
       border-color: var(--purple-bright);
     }
 
-    /* Bottom Left Music Toggle */
-    .bottom-left {
+    /* Bottom Dock */
+    .bottom-dock {
       position: fixed;
-      bottom: 22px;
-      left: 26px;
+      bottom: 20px;
+      left: 24px;
+      right: 24px;
       z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .bottom-dock > * {
+      pointer-events: auto;
+    }
+
+    .bottom-left {
       animation: screenIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
     }
 
@@ -390,8 +415,8 @@
       font-size: 13px;
       font-weight: 700;
       color: var(--muted);
-      background: rgba(15, 11, 28, 0.88);
-      backdrop-filter: blur(8px);
+      background: rgba(15, 11, 28, 0.92);
+      backdrop-filter: blur(10px);
       border: 1.5px solid rgba(192, 132, 252, 0.35);
       padding: 9px 15px;
       border-radius: 10px;
@@ -434,27 +459,23 @@
       transform: scale(1.2);
     }
 
-    /* Bottom Right Social Buttons */
     .bottom-right {
-      position: fixed;
-      bottom: 22px;
-      right: 26px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      z-index: 20;
+      gap: 8px;
+      flex-wrap: wrap;
       animation: screenIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
     }
 
     .social-chip {
       text-decoration: none;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--white);
-      background: rgba(15, 11, 28, 0.88);
-      backdrop-filter: blur(8px);
+      background: rgba(15, 11, 28, 0.92);
+      backdrop-filter: blur(10px);
       border: 1.5px solid rgba(192, 132, 252, 0.45);
-      padding: 9px 15px;
+      padding: 9px 14px;
       border-radius: 10px;
       transition: all 0.2s ease;
     }
@@ -466,34 +487,67 @@
       box-shadow: 0 8px 20px var(--purple-glow);
     }
 
-    @media (max-width: 860px) {
+    /* Mobile Layout Fixes */
+    @media (max-width: 768px) {
       .navbar {
-        height: auto;
-        padding: 12px 16px;
+        padding: 10px 14px;
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .brand-left {
+        justify-content: center;
+      }
+
+      .nav-links {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 7px;
+      }
+
+      .nav-item {
+        justify-content: center;
+        padding: 8px 10px;
+        font-size: 12.5px;
       }
 
       .main-stage {
-        padding-top: 48px;
+        padding: 32px 14px 24px;
+        justify-content: flex-start;
+      }
+
+      .screen-view {
+        padding: 18px 16px;
+        border-radius: 14px;
       }
 
       .input-row {
         flex-direction: column;
       }
 
-      .bottom-left,
-      .bottom-right {
+      .bypass-btn {
+        width: 100%;
+      }
+
+      .bottom-dock {
         position: static;
-        justify-content: center;
-      }
-
-      .bottom-left {
-        padding-top: 8px;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 14px 22px;
+        pointer-events: auto;
       }
 
       .bottom-right {
-        padding: 12px 16px 26px;
+        justify-content: center;
+        width: 100%;
+      }
+
+      .social-chip {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 9px 12px;
       }
     }
   </style>
@@ -508,7 +562,7 @@
     <div class="brand-left" id="homeBrand">
       <div class="brand-logo-wrap">
         <img id="customLogoImg" alt="LFS Logo" />
-        <svg id="defaultLfsSvg" viewBox="0 0 120 120" width="40" height="40" aria-hidden="true">
+        <svg id="defaultLfsSvg" viewBox="0 0 120 120" width="38" height="38" aria-hidden="true">
           <text
             x="60"
             y="73"
@@ -611,17 +665,19 @@
     </section>
   </main>
 
-  <div class="bottom-left">
-    <button class="music-btn playing" id="musicToggleBtn" type="button" aria-pressed="true">
-      <span class="music-dot"></span>
-      <span id="musicLabel">Music: ON</span>
-    </button>
-  </div>
+  <div class="bottom-dock">
+    <div class="bottom-left">
+      <button class="music-btn playing" id="musicToggleBtn" type="button" aria-pressed="true">
+        <span class="music-dot"></span>
+        <span id="musicLabel">Music: ON</span>
+      </button>
+    </div>
 
-  <div class="bottom-right">
-    <a class="social-chip" id="discordLink" href="https://discord.gg/" target="_blank" rel="noopener noreferrer">Discord</a>
-    <a class="social-chip" id="tiktokLink" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok</a>
-    <a class="social-chip" id="instagramLink" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <div class="bottom-right">
+      <a class="social-chip" id="discordLink" href="https://discord.gg/" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a class="social-chip" id="tiktokLink" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok</a>
+      <a class="social-chip" id="instagramLink" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </div>
   </div>
 
   <script>
@@ -758,13 +814,18 @@
       mouse.active = true;
     });
 
-    const nodeCount = Math.min(75, Math.floor((width * height) / 22000));
-    const nodes = Array.from({ length: Math.max(35, nodeCount) }, () => ({
+    const isMobileViewport = window.innerWidth <= 768;
+    const nodeCount = isMobileViewport
+      ? 28
+      : Math.min(75, Math.floor((width * height) / 22000));
+    const maxLineDist = isMobileViewport ? 105 : 135;
+
+    const nodes = Array.from({ length: Math.max(24, nodeCount) }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.55,
-      vy: (Math.random() - 0.5) * 0.55,
-      r: Math.random() * 1.8 + 1.2
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: (Math.random() - 0.5) * 0.5,
+      r: Math.random() * 1.6 + 1.1
     }));
 
     function drawNetwork() {
@@ -796,8 +857,8 @@
         for (let j = i + 1; j < nodes.length; j++) {
           const b = nodes[j];
           const dist = Math.hypot(a.x - b.x, a.y - b.y);
-          if (dist < 135) {
-            const alpha = (1 - dist / 135) * 0.25;
+          if (dist < maxLineDist) {
+            const alpha = (1 - dist / maxLineDist) * 0.25;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
