@@ -6,10 +6,8 @@
   <title>LFSHub</title>
   <style>
     :root {
-      --bg-outer: #08060e;
-      --bg-sidebar: #100b1d;
-      --bg-card: #140f24;
-      --bg-input: #0b0814;
+      --bg-main: #08060e;
+      --bg-input: #0f0b1c;
       --border: #2c204b;
       --purple: #8b5cf6;
       --purple-bright: #a855f7;
@@ -31,37 +29,50 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 20% 18%, rgba(139, 92, 246, 0.18), transparent 42%),
-        radial-gradient(circle at 82% 82%, rgba(168, 85, 247, 0.14), transparent 45%),
-        var(--bg-outer);
+        radial-gradient(circle at 20% 18%, rgba(139, 92, 246, 0.2), transparent 42%),
+        radial-gradient(circle at 82% 82%, rgba(168, 85, 247, 0.16), transparent 45%),
+        var(--bg-main);
       color: var(--white);
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
     }
 
-    .app-frame {
+    /* Top Center LFSHub Header */
+    .top-header {
       width: 100%;
-      max-width: 900px;
-      min-height: 520px;
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 225px 1fr;
-      box-shadow: 0 26px 75px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(168, 85, 247, 0.12);
+      padding-top: 38px;
+      padding-bottom: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
 
-    /* Left Menu */
+    .lfshub-logo {
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      line-height: 1;
+      color: var(--white);
+      text-shadow: 0 0 28px rgba(168, 85, 247, 0.5);
+      user-select: none;
+    }
+
+    .lfshub-logo span {
+      color: var(--purple-bright);
+    }
+
+    /* Left Menu (No outer box) */
     .sidebar {
-      background: var(--bg-sidebar);
-      border-right: 1.5px solid var(--border);
-      padding: 18px 14px;
+      position: fixed;
+      top: 120px;
+      left: 26px;
+      width: 210px;
       display: flex;
       flex-direction: column;
       gap: 8px;
+      z-index: 10;
     }
 
     .menu-btn {
@@ -69,7 +80,8 @@
       padding: 12px 14px;
       border-radius: 11px;
       border: 1px solid transparent;
-      background: transparent;
+      background: rgba(16, 11, 29, 0.65);
+      backdrop-filter: blur(8px);
       color: var(--muted);
       font-size: 15px;
       font-weight: 600;
@@ -82,13 +94,14 @@
     }
 
     .menu-btn:hover {
-      background: rgba(168, 85, 247, 0.1);
+      background: rgba(168, 85, 247, 0.14);
+      border-color: rgba(168, 85, 247, 0.3);
       color: var(--white);
     }
 
     .menu-btn.active {
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(109, 40, 217, 0.2));
-      border-color: rgba(192, 132, 252, 0.55);
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.3), rgba(109, 40, 217, 0.22));
+      border-color: rgba(192, 132, 252, 0.6);
       color: var(--white);
       box-shadow: 0 6px 20px var(--purple-glow);
     }
@@ -104,40 +117,16 @@
       color: var(--muted);
     }
 
-    /* Right Canvas */
-    .workspace {
-      padding: 26px 30px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .top-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .lfshub-logo {
-      font-size: 42px;
-      font-weight: 900;
-      letter-spacing: 2px;
-      line-height: 1;
-      color: var(--white);
-      text-shadow: 0 0 26px rgba(168, 85, 247, 0.45);
-    }
-
-    .lfshub-logo span {
-      color: var(--purple-bright);
-    }
-
-    /* Empty at start until a menu item is clicked */
+    /* Center Area (Hidden until a menu item is clicked) */
     .center-area {
       flex: 1;
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 24px 20px 90px;
       display: none;
       flex-direction: column;
       justify-content: center;
-      padding: 20px 0;
     }
 
     .center-area.visible {
@@ -146,6 +135,12 @@
 
     .page {
       display: none;
+      background: rgba(20, 15, 36, 0.85);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
     }
 
     .page.active {
@@ -275,15 +270,19 @@
     .soon-text {
       color: var(--muted);
       font-size: 14px;
+      text-align: center;
+      padding: 12px 0;
     }
 
-    /* Bottom Right Social / Contact Links */
+    /* Bottom Right Social / Contact Buttons */
     .bottom-right {
+      position: fixed;
+      bottom: 24px;
+      right: 26px;
       display: flex;
-      justify-content: flex-end;
       align-items: center;
       gap: 10px;
-      flex-wrap: wrap;
+      z-index: 10;
     }
 
     .social-btn {
@@ -293,7 +292,8 @@
       padding: 10px 18px;
       border-radius: 11px;
       border: 1.5px solid rgba(192, 132, 252, 0.5);
-      background: var(--bg-input);
+      background: rgba(15, 11, 28, 0.85);
+      backdrop-filter: blur(8px);
       color: var(--white);
       font-size: 13px;
       font-weight: 700;
@@ -305,19 +305,17 @@
     .social-btn:hover {
       background: linear-gradient(135deg, var(--purple-bright), #6d28d9);
       border-color: var(--white);
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
 
-    @media (max-width: 680px) {
-      .app-frame {
-        grid-template-columns: 1fr;
-      }
-
+    @media (max-width: 820px) {
       .sidebar {
-        border-right: none;
-        border-bottom: 1.5px solid var(--border);
+        position: static;
+        width: 100%;
         flex-direction: row;
-        overflow-x: auto;
+        justify-content: center;
+        flex-wrap: wrap;
+        padding: 10px 16px;
       }
 
       .menu-btn {
@@ -330,76 +328,75 @@
       }
 
       .bottom-right {
+        position: static;
         justify-content: center;
+        padding: 16px;
+        margin-top: auto;
       }
     }
   </style>
 </head>
 <body>
-  <div class="app-frame">
-    <aside class="sidebar">
-      <button class="menu-btn" data-page="delta" type="button">
-        <span>delta bypass</span>
-      </button>
-      <button class="menu-btn" data-page="soon1" type="button">
-        <span>Soon</span>
-        <span class="soon-tag">Soon</span>
-      </button>
-      <button class="menu-btn" data-page="soon2" type="button">
-        <span>Soon</span>
-        <span class="soon-tag">Soon</span>
-      </button>
-      <button class="menu-btn" data-page="soon3" type="button">
-        <span>Soon</span>
-        <span class="soon-tag">Soon</span>
-      </button>
-    </aside>
+  <header class="top-header">
+    <div class="lfshub-logo">LFS<span>Hub</span></div>
+  </header>
 
-    <main class="workspace">
-      <div class="top-bar">
-        <div class="lfshub-logo">LFS<span>Hub</span></div>
+  <aside class="sidebar">
+    <button class="menu-btn" data-page="delta" type="button">
+      <span>delta bypass</span>
+    </button>
+    <button class="menu-btn" data-page="soon1" type="button">
+      <span>Soon</span>
+      <span class="soon-tag">Soon</span>
+    </button>
+    <button class="menu-btn" data-page="soon2" type="button">
+      <span>Soon</span>
+      <span class="soon-tag">Soon</span>
+    </button>
+    <button class="menu-btn" data-page="soon3" type="button">
+      <span>Soon</span>
+      <span class="soon-tag">Soon</span>
+    </button>
+  </aside>
+
+  <main class="center-area" id="centerArea">
+    <section class="page" id="page-delta">
+      <h1 class="page-title">delta bypass</h1>
+      <p class="page-sub">Paste your link below to get your key or destination.</p>
+      <div class="input-row">
+        <input
+          id="urlInput"
+          type="url"
+          placeholder="https://auth.platorelay.com/..."
+          autocomplete="off"
+        />
+        <button class="solve-btn" id="solveBtn" type="button">Bypass</button>
       </div>
 
-      <div class="center-area" id="centerArea">
-        <section class="page" id="page-delta">
-          <h1 class="page-title">delta bypass</h1>
-          <p class="page-sub">Paste your link below to get your key or destination.</p>
-          <div class="input-row">
-            <input
-              id="urlInput"
-              type="url"
-              placeholder="https://auth.platorelay.com/..."
-              autocomplete="off"
-            />
-            <button class="solve-btn" id="solveBtn" type="button">Bypass</button>
-          </div>
-
-          <div class="output-box" id="outputBox"></div>
-          <div class="action-bar" id="actionBar">
-            <button class="sec-btn" id="copyBtn" type="button">Copy</button>
-            <button class="sec-btn" id="clearBtn" type="button">Clear</button>
-          </div>
-        </section>
-
-        <section class="page" id="page-soon1">
-          <p class="soon-text">Soon...</p>
-        </section>
-
-        <section class="page" id="page-soon2">
-          <p class="soon-text">Soon...</p>
-        </section>
-
-        <section class="page" id="page-soon3">
-          <p class="soon-text">Soon...</p>
-        </section>
+      <div class="output-box" id="outputBox"></div>
+      <div class="action-bar" id="actionBar">
+        <button class="sec-btn" id="copyBtn" type="button">Copy</button>
+        <button class="sec-btn" id="clearBtn" type="button">Clear</button>
       </div>
+    </section>
 
-      <div class="bottom-right">
-        <a class="social-btn" id="discordBtn" href="https://discord.gg/" target="_blank" rel="noopener noreferrer">Discord</a>
-        <a class="social-btn" id="tiktokBtn" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok</a>
-        <a class="social-btn" id="gmailBtn" href="mailto:example@gmail.com">Gmail</a>
-      </div>
-    </main>
+    <section class="page" id="page-soon1">
+      <p class="soon-text">Soon...</p>
+    </section>
+
+    <section class="page" id="page-soon2">
+      <p class="soon-text">Soon...</p>
+    </section>
+
+    <section class="page" id="page-soon3">
+      <p class="soon-text">Soon...</p>
+    </section>
+  </main>
+
+  <div class="bottom-right">
+    <a class="social-btn" id="discordBtn" href="https://discord.gg/" target="_blank" rel="noopener noreferrer">Discord</a>
+    <a class="social-btn" id="tiktokBtn" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok</a>
+    <a class="social-btn" id="gmailBtn" href="mailto:example@gmail.com">Gmail</a>
   </div>
 
   <script>
