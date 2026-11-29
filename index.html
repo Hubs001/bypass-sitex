@@ -1,847 +1,995 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LFSHub — Bypass & Tool Hub</title>
-
-  <!-- Monetag In-Page Push (Zone 12384167) -->
-  <script>(function(s){s.dataset.zone='12384167',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-
+  <title>LFSHub</title>
   <style>
     :root {
-      --bg-dark: #07050f;
-      --bg-card: #120c24;
-      --bg-card-2: #181030;
-      --bg-elevated: #1f143d;
-      --border: rgba(168, 85, 247, 0.24);
-      --border-strong: rgba(192, 132, 252, 0.45);
-      --primary: #8b5cf6;
-      --primary-hover: #a855f7;
-      --primary-glow: rgba(139, 92, 246, 0.28);
-      --text: #f5f3ff;
-      --muted: #b39ddb;
-      --success: #22c55e;
-      --success-hover: #4ade80;
-      --danger: #ef4444;
+      --bg-main: #090710;
+      --bg-nav: rgba(13, 10, 24, 0.9);
+      --bg-card: rgba(18, 13, 34, 0.94);
+      --bg-input: #0b0814;
+      --border: #2c204b;
+      --purple: #8b5cf6;
+      --purple-bright: #a855f7;
+      --purple-glow: rgba(168, 85, 247, 0.35);
+      --white: #ffffff;
+      --muted: #b5aec9;
+      --error-bg: rgba(244, 63, 94, 0.14);
+      --error-border: rgba(251, 113, 133, 0.45);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
-
-    html {
-      scroll-behavior: smooth;
+      font-family: "Segoe UI", Inter, system-ui, -apple-system, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      min-height: 100vh;
+      min-height: 100dvh;
       background:
-        radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.22), transparent 42%),
-        radial-gradient(circle at 85% 0%, rgba(168, 85, 247, 0.16), transparent 38%),
-        var(--bg-dark);
-      color: var(--text);
-      line-height: 1.5;
+        radial-gradient(circle at 50% 30%, rgba(139, 92, 246, 0.15), transparent 55%),
+        var(--bg-main);
+      color: var(--white);
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* Navbar */
+    @keyframes screenIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes navDropIn {
+      from {
+        opacity: 0;
+        transform: translateY(-12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .yt-player-holder {
+      position: fixed;
+      width: 1px;
+      height: 1px;
+      opacity: 0.001;
+      pointer-events: none;
+      bottom: 0;
+      left: 0;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    /* Top Navbar */
     .navbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      backdrop-filter: blur(14px);
-      background: rgba(10, 7, 20, 0.82);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 14px 20px;
+      z-index: 20;
+      min-height: 68px;
+      padding: 10px 28px;
+      background: var(--bg-nav);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.18);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      flex-wrap: wrap;
+      animation: navDropIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .brand {
+    .brand-left {
       display: flex;
       align-items: center;
       gap: 10px;
       text-decoration: none;
-      color: var(--text);
-      font-weight: 800;
-      font-size: 19px;
-      letter-spacing: -0.02em;
+      color: var(--white);
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
-    .brand-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: var(--primary-hover);
-      box-shadow: 0 0 14px var(--primary-hover);
+    .brand-logo-wrap {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .brand-logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: none;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-title span {
+      color: var(--purple-bright);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
     }
 
-    .nav-link {
-      text-decoration: none;
+    .nav-item {
+      background: rgba(18, 13, 34, 0.55);
+      border: 1px solid rgba(168, 85, 247, 0.16);
       color: var(--muted);
       font-size: 13px;
       font-weight: 600;
-      padding: 8px 13px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      transition: all 0.18s ease;
-    }
-
-    .nav-link:hover,
-    .nav-link.active {
-      color: var(--text);
-      background: var(--bg-elevated);
-      border-color: var(--border);
-    }
-
-    .nav-discord {
-      text-decoration: none;
-      color: #fff;
-      background: var(--primary);
-      font-size: 13px;
-      font-weight: 700;
-      padding: 8px 14px;
-      border-radius: 10px;
-      transition: background 0.18s ease, transform 0.12s ease;
-    }
-
-    .nav-discord:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
-    }
-
-    /* Layout */
-    .wrapper {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 36px 20px 64px;
-    }
-
-    /* Hero */
-    .hero {
-      text-align: center;
-      max-width: 720px;
-      margin: 0 auto 38px;
-    }
-
-    .pill {
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 14px;
+      gap: 6px;
+      transition: all 0.2s ease;
     }
 
-    .hero h1 {
-      font-size: clamp(28px, 5vw, 44px);
+    .nav-item:hover {
+      color: var(--white);
+      background: rgba(168, 85, 247, 0.14);
+    }
+
+    .nav-item.active {
+      color: var(--white);
+      background: rgba(168, 85, 247, 0.24);
+      border-color: rgba(192, 132, 252, 0.55);
+    }
+
+    .soon-pill {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+    }
+
+    /* Stage Container */
+    .main-stage {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 44px 18px 90px;
+    }
+
+    /* Home Screen */
+    .home-screen {
+      width: 100%;
+      max-width: 680px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: screenIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .home-screen.hidden {
+      display: none;
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 7vw, 54px);
       font-weight: 800;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.6px;
       line-height: 1.15;
+      color: var(--purple-bright);
+      text-shadow: 0 0 35px rgba(168, 85, 247, 0.35);
       margin-bottom: 12px;
     }
 
-    .hero p {
+    .hero-caption {
+      font-size: clamp(14px, 3.8vw, 17px);
+      font-weight: 400;
       color: var(--muted);
-      font-size: 15px;
+      max-width: 520px;
+      line-height: 1.55;
+      padding: 0 6px;
     }
 
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 22px;
-      flex-wrap: wrap;
-    }
-
-    .btn-ghost {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      transition: all 0.18s ease;
-    }
-
-    .btn-ghost:hover {
-      background: var(--bg-elevated);
-      border-color: var(--border-strong);
-    }
-
-    /* Main Grid */
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 22px;
-      align-items: start;
-      margin-bottom: 36px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-
-    .card-header {
-      margin-bottom: 18px;
-    }
-
-    .card-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--primary-hover);
-      background: rgba(168, 85, 247, 0.14);
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .card h2 {
-      font-size: 22px;
+    .hero-caption .bold-clean-tools {
       font-weight: 800;
-      letter-spacing: -0.02em;
+      color: var(--white);
+      letter-spacing: 0.2px;
     }
 
-    .card-sub {
+    /* Dedicated Screen Views */
+    .screen-view {
+      display: none;
+      width: 100%;
+      max-width: 600px;
+      padding: 22px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.65);
+      text-align: left;
+      animation: screenIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .screen-view.active {
+      display: block;
+    }
+
+    .screen-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .screen-heading {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .back-btn {
+      background: rgba(11, 8, 20, 0.8);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .back-btn:hover {
+      color: var(--white);
+      border-color: var(--purple-bright);
+    }
+
+    .screen-desc {
       font-size: 13px;
       color: var(--muted);
-      margin-top: 4px;
+      margin-bottom: 15px;
+      line-height: 1.45;
     }
 
-    .form-group {
+    .input-row {
       display: flex;
-      flex-direction: column;
       gap: 10px;
-    }
-
-    label {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
     }
 
     input[type="url"] {
-      width: 100%;
-      padding: 13px 14px;
-      border-radius: 12px;
+      flex: 1;
+      min-width: 0;
+      padding: 12px 14px;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      background: var(--bg-elevated);
-      color: var(--text);
+      background: var(--bg-input);
+      color: var(--white);
       font-size: 14px;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     input[type="url"]:focus {
-      border-color: var(--primary-hover);
-      box-shadow: 0 0 0 3px var(--primary-glow);
+      border-color: var(--purple-bright);
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.22);
     }
 
-    button {
-      width: 100%;
-      padding: 13px 16px;
+    .bypass-btn {
+      padding: 12px 22px;
       border: none;
-      border-radius: 12px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--purple-bright), #6d28d9);
+      color: var(--white);
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.2s ease, opacity 0.2s ease;
+      flex-shrink: 0;
     }
 
-    button:active:not(:disabled) {
-      transform: scale(0.99);
-    }
-
-    button:disabled {
-      opacity: 0.48;
+    .bypass-btn:disabled {
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--primary-hover);
-    }
-
-    .btn-success {
-      background: var(--success);
-      color: #052e16;
-      margin-top: 12px;
-    }
-
-    .btn-success:hover:not(:disabled) {
-      background: var(--success-hover);
-    }
-
-    /* 30s Ad Gate */
-    .ad-gate {
+    .output-box {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 11px;
+      font-size: 13px;
+      line-height: 1.5;
+      word-break: break-word;
+      overflow-wrap: anywhere;
       display: none;
-      margin-top: 18px;
-      padding: 16px;
-      border-radius: 14px;
-      background: var(--bg-card-2);
-      border: 1px solid var(--border-strong);
     }
 
-    .ad-gate.active {
+    .output-box.success {
       display: block;
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(192, 132, 252, 0.5);
+      color: var(--white);
     }
 
-    .timer-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+    .output-box.error {
+      display: block;
+      background: var(--error-bg);
+      border: 1px solid var(--error-border);
+      color: #fecdd3;
     }
 
-    .timer-label {
-      font-size: 13px;
-      color: var(--muted);
-      font-weight: 600;
+    .output-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #e9d5ff;
+      margin-bottom: 4px;
     }
 
-    .timer-count {
-      font-size: 14px;
-      font-weight: 800;
-      color: #fff;
-      background: var(--primary);
-      padding: 4px 11px;
-      border-radius: 8px;
-    }
-
-    .progress-wrap {
-      width: 100%;
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
-
-    .progress-bar {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--primary), var(--primary-hover));
-      transition: width 0.25s linear;
-    }
-
-    .ad-slot {
-      min-height: 112px;
-      border-radius: 12px;
-      border: 1px dashed var(--border-strong);
-      background: rgba(7, 5, 15, 0.75);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 14px;
-      gap: 6px;
-    }
-
-    .ad-slot-title {
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--primary-hover);
-    }
-
-    .ad-slot-desc {
-      font-size: 12px;
-      color: var(--muted);
-      max-width: 380px;
-    }
-
-    /* Result Box */
-    .result-box {
+    .action-bar {
+      margin-top: 10px;
       display: none;
-      margin-top: 16px;
-      padding: 14px;
-      border-radius: 12px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      word-break: break-all;
-      font-size: 13px;
-    }
-
-    .result-box.active {
-      display: block;
-    }
-
-    .result-box.error {
-      border-color: rgba(239, 68, 68, 0.55);
-      color: #fca5a5;
-    }
-
-    .copy-btn {
-      margin-top: 10px;
-      padding: 9px 12px;
-      font-size: 12px;
-      background: rgba(168, 85, 247, 0.22);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    /* Side Info & Discord Card */
-    .info-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .step-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    .step-item {
-      display: flex;
-      gap: 12px;
-      align-items: flex-start;
-      padding: 12px;
-      border-radius: 12px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-    }
-
-    .step-num {
-      flex-shrink: 0;
-      width: 24px;
-      height: 24px;
-      border-radius: 8px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .step-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .step-desc {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    /* Features Grid */
-    .features-section {
-      margin-top: 12px;
-    }
-
-    .section-head {
-      margin-bottom: 18px;
-    }
-
-    .section-head h2 {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .section-head p {
-      font-size: 14px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-
-    .feature-box {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-    }
-
-    .feature-box h3 {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .feature-box p {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    /* Footer */
-    .footer {
-      margin-top: 44px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
       flex-wrap: wrap;
+    }
+
+    .action-bar.show {
+      display: flex;
+    }
+
+    .sec-btn {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--white);
       font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .sec-btn:hover {
+      border-color: var(--purple-bright);
+    }
+
+    /* Bottom Dock */
+    .bottom-dock {
+      position: fixed;
+      bottom: 20px;
+      left: 24px;
+      right: 24px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .bottom-dock > * {
+      pointer-events: auto;
+    }
+
+    .bottom-left {
+      animation: screenIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+    }
+
+    .music-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 700;
       color: var(--muted);
+      background: rgba(15, 11, 28, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(192, 132, 252, 0.35);
+      padding: 9px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.25s ease,
+                  border-color 0.25s ease,
+                  color 0.25s ease,
+                  box-shadow 0.25s ease;
     }
 
-    @media (max-width: 860px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .features-grid {
-        grid-template-columns: 1fr;
-      }
+    .music-btn:hover {
+      color: var(--white);
+      border-color: var(--purple-bright);
+      transform: translateY(-2px);
     }
 
-    @media (max-width: 480px) {
-      .wrapper {
-        padding: 24px 14px 48px;
+    .music-btn:active {
+      transform: scale(0.95);
+    }
+
+    .music-btn.playing {
+      color: var(--white);
+      border-color: rgba(192, 132, 252, 0.8);
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.26), rgba(109, 40, 217, 0.2));
+      box-shadow: 0 6px 22px var(--purple-glow);
+    }
+
+    .music-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #6d6585;
+      transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .music-btn.playing .music-dot {
+      background: var(--purple-bright);
+      box-shadow: 0 0 12px var(--purple-bright);
+      transform: scale(1.2);
+    }
+
+    .bottom-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      animation: screenIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+    }
+
+    .social-chip {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--white);
+      background: rgba(15, 11, 28, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(192, 132, 252, 0.45);
+      padding: 9px 14px;
+      border-radius: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .social-chip:hover {
+      background: linear-gradient(135deg, var(--purple-bright), #6d28d9);
+      border-color: var(--white);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px var(--purple-glow);
+    }
+
+    /* Mobile Layout Fixes */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 10px 14px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
       }
 
-      .card {
-        padding: 20px 16px;
+      .brand-left {
+        justify-content: center;
+      }
+
+      .nav-links {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 7px;
+      }
+
+      .nav-item {
+        justify-content: center;
+        padding: 8px 10px;
+        font-size: 12.5px;
+      }
+
+      .main-stage {
+        padding: 32px 14px 24px;
+        justify-content: flex-start;
+      }
+
+      .screen-view {
+        padding: 18px 16px;
         border-radius: 14px;
+      }
+
+      .input-row {
+        flex-direction: column;
+      }
+
+      .bypass-btn {
+        width: 100%;
+      }
+
+      .bottom-dock {
+        position: static;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 14px 22px;
+        pointer-events: auto;
+      }
+
+      .bottom-right {
+        justify-content: center;
+        width: 100%;
+      }
+
+      .social-chip {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 9px 12px;
       }
     }
   </style>
 </head>
 <body>
-  <header class="navbar">
-    <div class="nav-inner">
-      <a class="brand" href="#home">
-        <span class="brand-dot"></span>
-        <span>LFSHub</span>
-      </a>
+  <canvas id="bgCanvas"></canvas>
+  <div class="yt-player-holder">
+    <div id="ytPlayer"></div>
+  </div>
 
-      <nav class="nav-links" aria-label="Ana Menü">
-        <a class="nav-link active" href="#home">Ana Sayfa</a>
-        <a class="nav-link" href="#bypass">Delta Bypass</a>
-        <a class="nav-link" href="#features">Özellikler</a>
-        <!-- Discord davet linkini kendi sunucu linkinle guncelleyebilirsin -->
-        <a class="nav-discord" href="https://discord.gg/" target="_blank" rel="noopener noreferrer">Discord</a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="home" class="wrapper">
-    <section class="hero">
-      <div class="pill">LFSHub • Hızlı &amp; Mobil Uyumlu Panel</div>
-      <h1>LFSHub Tool &amp; Delta Bypass</h1>
-      <p>
-        Linkini yapıştır, 30 saniyelik reklam doğrulama adımını tamamla ve sonucunu tek tıkla al.
-      </p>
-      <div class="hero-actions">
-        <a class="btn-primary" style="width:auto; padding:12px 20px; text-decoration:none; display:inline-flex; align-items:center;" href="#bypass">
-          Bypass Başlat
-        </a>
-        <a class="btn-ghost" href="#features">Nasıl Çalışır?</a>
-      </div>
-    </section>
-
-    <section id="bypass" class="main-grid">
-      <div class="card">
-        <div class="card-header">
-          <span class="card-tag">Delta Bypass</span>
-          <h2>Link Bypass Aracı</h2>
-          <p class="card-sub">
-            Bypass butonuna bastıktan sonra 30 saniyelik geri sayım ve reklam adımı açılır.
-          </p>
-        </div>
-
-        <div class="form-group">
-          <label for="targetUrl">Hedef Link</label>
-          <input
-            id="targetUrl"
-            type="url"
-            placeholder="https://gateway.platoboost.com/..."
-            autocomplete="off"
-            required
+  <nav class="navbar">
+    <div class="brand-left" id="homeBrand">
+      <div class="brand-logo-wrap">
+        <img id="customLogoImg" alt="LFS Logo" />
+        <svg id="defaultLfsSvg" viewBox="0 0 120 120" width="38" height="38" aria-hidden="true">
+          <text
+            x="60"
+            y="73"
+            text-anchor="middle"
+            fill="#ffffff"
+            font-size="40"
+            font-weight="900"
+            font-family="Arial Black, Segoe UI, sans-serif"
+            letter-spacing="-1"
+          >LFS</text>
+          <path
+            d="M 102 36 C 72 18, 22 26, 18 52 C 14 78, 56 98, 94 86"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="7"
+            stroke-linecap="round"
           />
-          <button id="startBypassBtn" class="btn-primary" type="button">Bypass</button>
-        </div>
-
-        <!-- 30 Saniyelik Bekleme ve Reklam Alanı -->
-        <section id="adGate" class="ad-gate" aria-live="polite">
-          <div class="timer-row">
-            <span class="timer-label">Reklam doğrulama süresi:</span>
-            <span id="countdownText" class="timer-count">30s</span>
-          </div>
-
-          <div class="progress-wrap">
-            <div id="progressBar" class="progress-bar"></div>
-          </div>
-
-          <div id="adSlot" class="ad-slot">
-            <div class="ad-slot-title">Sponsor / Reklam Alanı</div>
-            <div class="ad-slot-desc">
-              Monetag reklam birimi aktif. Sayaç 0s olana kadar bekleyin; reklam engelleyici açıksa kapatmanız önerilir.
-            </div>
-          </div>
-
-          <button id="getResultBtn" class="btn-success" type="button" disabled>
-            30s Bekleyin...
-          </button>
-        </section>
-
-        <div id="resultBox" class="result-box"></div>
+          <path
+            d="M 96 42 C 70 28, 28 34, 25 54 C 22 74, 58 90, 90 80"
+            fill="none"
+            stroke="#ffffff"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </svg>
       </div>
+      <div class="brand-title">LFS<span>Hub</span></div>
+    </div>
 
-      <aside class="info-stack">
-        <div class="card">
-          <div class="card-header">
-            <span class="card-tag">Adım Adım</span>
-            <h2>Kullanım Akışı</h2>
-            <p class="card-sub">Sonuca ulaşmak için şu 3 adımı takip et.</p>
-          </div>
+    <div class="nav-links">
+      <button class="nav-item" data-screen="bypass" type="button">Delta Bypass</button>
+      <button class="nav-item" data-screen="soon1" type="button">
+        <span>Soon</span>
+        <span class="soon-pill">Soon</span>
+      </button>
+      <button class="nav-item" data-screen="soon2" type="button">
+        <span>Soon</span>
+        <span class="soon-pill">Soon</span>
+      </button>
+      <button class="nav-item" data-screen="soon3" type="button">
+        <span>Soon</span>
+        <span class="soon-pill">Soon</span>
+      </button>
+    </div>
+  </nav>
 
-          <ul class="step-list">
-            <li class="step-item">
-              <span class="step-num">1</span>
-              <div>
-                <div class="step-title">Linki Yapıştır</div>
-                <div class="step-desc">Geçerli https:// linkini kutuya gir ve Bypass butonuna bas.</div>
-              </div>
-            </li>
-            <li class="step-item">
-              <span class="step-num">2</span>
-              <div>
-                <div class="step-title">30 Saniye Bekle</div>
-                <div class="step-desc">Reklam alanı aktifken 30 saniyelik geri sayımın bitmesini bekle.</div>
-              </div>
-            </li>
-            <li class="step-item">
-              <span class="step-num">3</span>
-              <div>
-                <div class="step-title">Sonucu Al ve Kopyala</div>
-                <div class="step-desc">Süre bitince Get Result butonu açılır; sonucu tek tıkla kopyalayabilirsin.</div>
-              </div>
-            </li>
-          </ul>
-        </div>
+  <main class="main-stage">
+    <!-- Home Screen -->
+    <div class="home-screen" id="homeScreen">
+      <h1 class="hero-title">Scripts &amp; Executors</h1>
+      <p class="hero-caption"><strong class="bold-clean-tools">Clean tools</strong>, smooth execution, and fast access built for LFSHub.</p>
+    </div>
 
-        <div class="card">
-          <div class="card-header">
-            <span class="card-tag">Topluluk</span>
-            <h2>LFSHub Discord</h2>
-            <p class="card-sub">
-              Güncellemeler, duyurular ve destek için topluluğa katılabilirsin.
-            </p>
-          </div>
-          <a
-            class="nav-discord"
-            style="display:block; text-align:center; padding:12px 16px;"
-            href="https://discord.gg/"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Discord Sunucusuna Git
-          </a>
-        </div>
-      </aside>
-    </section>
-
-    <section id="features" class="features-section">
-      <div class="section-head">
-        <h2>Platform Özellikleri</h2>
-        <p>Hem mobil cihazlarda hem masaüstünde akıcı çalışacak şekilde hazırlandı.</p>
+    <!-- Delta Bypass Screen -->
+    <section class="screen-view" id="screen-bypass">
+      <div class="screen-top">
+        <h2 class="screen-heading">Delta Bypass</h2>
+        <button class="back-btn" data-back type="button">Back</button>
       </div>
-
-      <div class="features-grid">
-        <div class="feature-box">
-          <h3>Mobil Uyumlu Arayüz</h3>
-          <p>Telefon ve bilgisayar ekranlarında taşma olmadan rahat kullanım sunan koyu mor tasarım.</p>
-        </div>
-        <div class="feature-box">
-          <h3>30s Reklam Kapısı</h3>
-          <p>İstek gönderilmeden önce 30 saniyelik sayaç tamamlanana kadar işlem butonunu kilitli tutar.</p>
-        </div>
-        <div class="feature-box">
-          <h3>Hızlı Kopyalama</h3>
-          <p>Dönen sonucu tek tıkla panoya kopyalayabilir ve anında kullanabilirsin.</p>
-        </div>
+      <p class="screen-desc">Paste your link below to resolve your key or target URL.</p>
+      <div class="input-row">
+        <input
+          id="urlInput"
+          type="url"
+          placeholder="https://auth.platorelay.com/..."
+          autocomplete="off"
+        />
+        <button class="bypass-btn" id="solveBtn" type="button">Bypass</button>
+      </div>
+      <div class="output-box" id="outputBox"></div>
+      <div class="action-bar" id="actionBar">
+        <button class="sec-btn" id="copyBtn" type="button">Copy</button>
+        <button class="sec-btn" id="clearBtn" type="button">Clear</button>
       </div>
     </section>
 
-    <footer class="footer">
-      <span>LFSHub — Tüm hakları saklıdır.</span>
-      <span>Service Worker &amp; Monetag Entegre</span>
-    </footer>
+    <!-- Soon Screens -->
+    <section class="screen-view" id="screen-soon1">
+      <div class="screen-top">
+        <h2 class="screen-heading">Soon</h2>
+        <button class="back-btn" data-back type="button">Back</button>
+      </div>
+      <p class="screen-desc">This LFSHub module is coming soon.</p>
+    </section>
+
+    <section class="screen-view" id="screen-soon2">
+      <div class="screen-top">
+        <h2 class="screen-heading">Soon</h2>
+        <button class="back-btn" data-back type="button">Back</button>
+      </div>
+      <p class="screen-desc">This LFSHub module is coming soon.</p>
+    </section>
+
+    <section class="screen-view" id="screen-soon3">
+      <div class="screen-top">
+        <h2 class="screen-heading">Soon</h2>
+        <button class="back-btn" data-back type="button">Back</button>
+      </div>
+      <p class="screen-desc">This LFSHub module is coming soon.</p>
+    </section>
   </main>
 
+  <div class="bottom-dock">
+    <div class="bottom-left">
+      <button class="music-btn playing" id="musicToggleBtn" type="button" aria-pressed="true">
+        <span class="music-dot"></span>
+        <span id="musicLabel">Music: ON</span>
+      </button>
+    </div>
+
+    <div class="bottom-right">
+      <a class="social-chip" id="discordLink" href="https://discord.gg/" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a class="social-chip" id="tiktokLink" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok</a>
+      <a class="social-chip" id="instagramLink" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </div>
+  </div>
+
   <script>
-    const WAIT_SECONDS = 30;
+    // Links & Optional External Logo URL
+    const DISCORD_URL = "https://discord.gg/";
+    const TIKTOK_URL = "https://www.tiktok.com/";
+    const INSTAGRAM_URL = "https://www.instagram.com/";
+    const LOGO_IMG_URL = "";
+    const YT_VIDEO_ID = "l_nZO3JVaq8";
+    const INITIAL_VOLUME = 5;
 
-    const targetUrlInput = document.getElementById("targetUrl");
-    const startBypassBtn = document.getElementById("startBypassBtn");
-    const adGate = document.getElementById("adGate");
-    const countdownText = document.getElementById("countdownText");
-    const progressBar = document.getElementById("progressBar");
-    const getResultBtn = document.getElementById("getResultBtn");
-    const resultBox = document.getElementById("resultBox");
+    document.getElementById("discordLink").href = DISCORD_URL;
+    document.getElementById("tiktokLink").href = TIKTOK_URL;
+    document.getElementById("instagramLink").href = INSTAGRAM_URL;
 
-    let timerInterval = null;
-    let remainingSeconds = WAIT_SECONDS;
-    let verifiedUrl = "";
-
-    function resetResult() {
-      resultBox.className = "result-box";
-      resultBox.innerHTML = "";
+    if (LOGO_IMG_URL) {
+      const imgEl = document.getElementById("customLogoImg");
+      const svgEl = document.getElementById("defaultLfsSvg");
+      imgEl.src = LOGO_IMG_URL;
+      imgEl.onload = () => {
+        imgEl.style.display = "block";
+        svgEl.style.display = "none";
+      };
     }
 
-    function updateProgress() {
-      const elapsed = WAIT_SECONDS - remainingSeconds;
-      const pct = Math.min(100, Math.max(0, (elapsed / WAIT_SECONDS) * 100));
-      progressBar.style.width = `${pct}%`;
-    }
+    // YouTube Background Music (Starts at 0s, 5% volume)
+    const musicToggleBtn = document.getElementById("musicToggleBtn");
+    const musicLabel = document.getElementById("musicLabel");
+    let ytPlayer = null;
+    let isPlayerReady = false;
+    let isMusicOn = true;
 
-    function startCountdown(url) {
-      verifiedUrl = url;
-      remainingSeconds = WAIT_SECONDS;
-
-      if (timerInterval) {
-        clearInterval(timerInterval);
+    function syncMusicUi() {
+      if (isMusicOn) {
+        musicToggleBtn.classList.add("playing");
+        musicToggleBtn.setAttribute("aria-pressed", "true");
+        musicLabel.textContent = "Music: ON";
+      } else {
+        musicToggleBtn.classList.remove("playing");
+        musicToggleBtn.setAttribute("aria-pressed", "false");
+        musicLabel.textContent = "Music: OFF";
       }
+    }
 
-      resetResult();
-      adGate.classList.add("active");
-      getResultBtn.disabled = true;
-      getResultBtn.textContent = `${remainingSeconds}s Bekleyin...`;
-      countdownText.textContent = `${remainingSeconds}s`;
-      updateProgress();
+    function loadYouTubeApi() {
+      const tag = document.createElement("script");
+      tag.src = "https://www.youtube.com/iframe_api";
+      const firstScriptTag = document.getElementsByTagName("script")[0];
+      firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+    }
 
-      timerInterval = setInterval(() => {
-        remainingSeconds -= 1;
-        updateProgress();
-
-        if (remainingSeconds > 0) {
-          countdownText.textContent = `${remainingSeconds}s`;
-          getResultBtn.textContent = `${remainingSeconds}s Bekleyin...`;
-        } else {
-          clearInterval(timerInterval);
-          timerInterval = null;
-          countdownText.textContent = "0s";
-          progressBar.style.width = "100%";
-          getResultBtn.disabled = false;
-          getResultBtn.textContent = "Get Result";
+    window.onYouTubeIframeAPIReady = function () {
+      ytPlayer = new window.YT.Player("ytPlayer", {
+        height: "1",
+        width: "1",
+        videoId: YT_VIDEO_ID,
+        playerVars: {
+          autoplay: 1,
+          start: 0,
+          controls: 0,
+          disablekb: 1,
+          fs: 0,
+          loop: 1,
+          playlist: YT_VIDEO_ID,
+          modestbranding: 1,
+          playsinline: 1
+        },
+        events: {
+          onReady: (event) => {
+            isPlayerReady = true;
+            event.target.setVolume(INITIAL_VOLUME);
+            if (isMusicOn) {
+              event.target.seekTo(0, true);
+              event.target.playVideo();
+            }
+          },
+          onStateChange: (event) => {
+            if (event.data === window.YT.PlayerState.PLAYING) {
+              event.target.setVolume(INITIAL_VOLUME);
+              if (isMusicOn) {
+                event.target.unMute();
+              }
+            }
+          }
         }
-      }, 1000);
+      });
+    };
+
+    loadYouTubeApi();
+
+    function unlockAudioOnFirstInteraction(e) {
+      if (e.target && e.target.closest && e.target.closest("#musicToggleBtn")) return;
+      if (isMusicOn && ytPlayer && isPlayerReady) {
+        ytPlayer.setVolume(INITIAL_VOLUME);
+        ytPlayer.unMute();
+        ytPlayer.playVideo();
+      }
+      window.removeEventListener("pointerdown", unlockAudioOnFirstInteraction);
+      window.removeEventListener("keydown", unlockAudioOnFirstInteraction);
     }
 
-    startBypassBtn.addEventListener("click", () => {
-      const url = targetUrlInput.value.trim();
-      if (!url) {
-        resultBox.className = "result-box active error";
-        resultBox.textContent = "Lütfen geçerli bir link gir.";
-        targetUrlInput.focus();
-        return;
-      }
+    window.addEventListener("pointerdown", unlockAudioOnFirstInteraction);
+    window.addEventListener("keydown", unlockAudioOnFirstInteraction);
 
-      try {
-        new URL(url);
-      } catch {
-        resultBox.className = "result-box active error";
-        resultBox.textContent = "Link formatı geçersiz. Başında https:// olduğundan emin ol.";
-        targetUrlInput.focus();
-        return;
+    musicToggleBtn.addEventListener("click", () => {
+      isMusicOn = !isMusicOn;
+      syncMusicUi();
+      if (isPlayerReady && ytPlayer) {
+        if (isMusicOn) {
+          ytPlayer.setVolume(INITIAL_VOLUME);
+          ytPlayer.unMute();
+          ytPlayer.playVideo();
+        } else {
+          ytPlayer.pauseVideo();
+        }
       }
-
-      startCountdown(url);
     });
 
-    getResultBtn.addEventListener("click", async () => {
-      if (getResultBtn.disabled || !verifiedUrl) return;
+    // Animated Constellation Lines Background
+    const canvas = document.getElementById("bgCanvas");
+    const ctx = canvas.getContext("2d");
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+    const mouse = { x: width / 2, y: height / 2, active: false };
 
-      getResultBtn.disabled = true;
-      getResultBtn.textContent = "İşleniyor...";
-      resetResult();
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
 
-      try {
-        const response = await fetch("/api/bypass", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ url: verifiedUrl })
-        });
+    window.addEventListener("mousemove", (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.active = true;
+    });
 
-        const data = await response.json();
+    const isMobileViewport = window.innerWidth <= 768;
+    const nodeCount = isMobileViewport
+      ? 28
+      : Math.min(75, Math.floor((width * height) / 22000));
+    const maxLineDist = isMobileViewport ? 105 : 135;
 
-        if (!response.ok || data.success === false) {
-          throw new Error(data.error || "Bypass isteği başarısız oldu.");
+    const nodes = Array.from({ length: Math.max(24, nodeCount) }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: (Math.random() - 0.5) * 0.5,
+      r: Math.random() * 1.6 + 1.1
+    }));
+
+    function drawNetwork() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+
+        if (a.x < 0 || a.x > width) a.vx *= -1;
+        if (a.y < 0 || a.y > height) a.vy *= -1;
+
+        if (mouse.active) {
+          const dxm = mouse.x - a.x;
+          const dym = mouse.y - a.y;
+          const distM = Math.hypot(dxm, dym);
+          if (distM < 150) {
+            a.x += dxm * 0.003;
+            a.y += dym * 0.003;
+          }
         }
 
-        const output = data.result || data.key || data.data || JSON.stringify(data, null, 2);
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(192, 132, 252, 0.55)";
+        ctx.fill();
 
-        resultBox.className = "result-box active";
-        resultBox.innerHTML = `
-          <div><strong>Sonuç:</strong></div>
-          <div id="outputText" style="margin-top:6px;">${String(output)}</div>
-          <button id="copyResultBtn" class="copy-btn" type="button">Kopyala</button>
-        `;
-
-        document.getElementById("copyResultBtn").addEventListener("click", async () => {
-          try {
-            await navigator.clipboard.writeText(String(output));
-            document.getElementById("copyResultBtn").textContent = "Kopyalandı!";
-          } catch {
-            document.getElementById("copyResultBtn").textContent = "Kopyalanamadı";
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < maxLineDist) {
+            const alpha = (1 - dist / maxLineDist) * 0.25;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(168, 85, 247, ${alpha})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
           }
-        });
-      } catch (err) {
-        resultBox.className = "result-box active error";
-        resultBox.textContent = `Hata: ${err.message}`;
-      } finally {
-        getResultBtn.disabled = false;
-        getResultBtn.textContent = "Get Result";
+        }
       }
+
+      requestAnimationFrame(drawNetwork);
+    }
+    drawNetwork();
+
+    // Screen Switching Navigation
+    const navItems = document.querySelectorAll(".nav-item");
+    const screens = document.querySelectorAll(".screen-view");
+    const homeScreen = document.getElementById("homeScreen");
+    const homeBrand = document.getElementById("homeBrand");
+
+    function showHomeScreen() {
+      navItems.forEach((n) => n.classList.remove("active"));
+      screens.forEach((s) => s.classList.remove("active"));
+      homeScreen.classList.remove("hidden");
+    }
+
+    function openScreen(name) {
+      const targetScreen = document.getElementById("screen-" + name);
+      if (!targetScreen) return;
+
+      navItems.forEach((n) => n.classList.remove("active"));
+      screens.forEach((s) => s.classList.remove("active"));
+      homeScreen.classList.add("hidden");
+
+      targetScreen.classList.add("active");
+      const matchedNav = document.querySelector(`.nav-item[data-screen="${name}"]`);
+      if (matchedNav) matchedNav.classList.add("active");
+    }
+
+    navItems.forEach((btn) => {
+      btn.addEventListener("click", () => openScreen(btn.dataset.screen));
+    });
+
+    homeBrand.addEventListener("click", showHomeScreen);
+
+    document.querySelectorAll("[data-back]").forEach((btn) => {
+      btn.addEventListener("click", showHomeScreen);
+    });
+
+    // Bypass Logic
+    const urlInput = document.getElementById("urlInput");
+    const solveBtn = document.getElementById("solveBtn");
+    const outputBox = document.getElementById("outputBox");
+    const actionBar = document.getElementById("actionBar");
+    const copyBtn = document.getElementById("copyBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    let lastResult = "";
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showError(msg) {
+      outputBox.className = "output-box error";
+      outputBox.innerHTML = `<div class="output-label">ERROR</div>${escapeHtml(msg)}`;
+      actionBar.classList.remove("show");
+      lastResult = "";
+    }
+
+    function showSuccess(val, elapsed) {
+      const text = typeof val === "string" ? val : JSON.stringify(val, null, 2);
+      lastResult = text;
+      const meta = elapsed ? `SUCCESS • ${elapsed}ms` : "SUCCESS";
+      outputBox.className = "output-box success";
+      outputBox.innerHTML = `<div class="output-label">${meta}</div>${escapeHtml(text)}`;
+      actionBar.classList.add("show");
+    }
+
+    async function runBypass() {
+      const targetUrl = urlInput.value.trim();
+      if (!targetUrl) return showError("Please enter a link first.");
+
+      solveBtn.disabled = true;
+      solveBtn.textContent = "Bypassing...";
+      actionBar.classList.remove("show");
+      outputBox.className = "output-box";
+
+      try {
+        const res = await fetch("/api/bypass", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: targetUrl })
+        });
+
+        const data = await res.json();
+        if (!res.ok || !data.success) {
+          return showError(data.error || `Failed (${res.status}).`);
+        }
+
+        const elapsed = data.raw?.data?.elapsed ?? data.raw?.elapsed;
+        showSuccess(data.result, elapsed);
+      } catch (err) {
+        showError("Connection error: " + err.message);
+      } finally {
+        solveBtn.disabled = false;
+        solveBtn.textContent = "Bypass";
+      }
+    }
+
+    solveBtn.addEventListener("click", runBypass);
+    urlInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") runBypass();
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      if (!lastResult) return;
+      await navigator.clipboard.writeText(lastResult);
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => (copyBtn.textContent = "Copy"), 1300);
+    });
+
+    clearBtn.addEventListener("click", () => {
+      urlInput.value = "";
+      outputBox.className = "output-box";
+      actionBar.classList.remove("show");
+      lastResult = "";
+      urlInput.focus();
     });
   </script>
 </body>
