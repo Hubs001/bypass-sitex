@@ -10,7 +10,7 @@ const BYPASS_API_KEY = (
 ).trim();
 
 const BYPASS_API_URL = (
-  process.env.BYPASS_API_URL || "https://deltabypass.com/api/bypass"
+  process.env.BYPASS_API_URL || "https://deltabypass.com/api/v1/bypass"
 ).trim();
 
 app.use(express.json());
@@ -45,20 +45,14 @@ app.post("/api/bypass", async (req, res) => {
 
     const targetEndpoint = new URL(BYPASS_API_URL);
     targetEndpoint.searchParams.set("url", rawUrl);
-    targetEndpoint.searchParams.set("api_key", BYPASS_API_KEY);
-    targetEndpoint.searchParams.set("key", BYPASS_API_KEY);
-
-    const headers = {
-      "Accept": "application/json",
-      "User-Agent": "LFS-Hub-Bypass/1.0",
-      "x-api-key": BYPASS_API_KEY,
-      "api-key": BYPASS_API_KEY,
-      "Authorization": `Bearer ${BYPASS_API_KEY}`
-    };
 
     const apiResponse = await fetch(targetEndpoint.toString(), {
       method: "GET",
-      headers
+      headers: {
+        "Accept": "application/json",
+        "User-Agent": "LFS-Hub-Bypass/1.0",
+        "x-api-key": BYPASS_API_KEY
+      }
     });
 
     const contentType = apiResponse.headers.get("content-type") || "";
@@ -75,26 +69,26 @@ app.post("/api/bypass", async (req, res) => {
       }
     }
 
-    if (!apiResponse.ok) {
+    if (!apiResponse.ok || payload?.success === false) {
       const apiMessage =
         payload?.message ||
         payload?.error ||
         payload?.raw ||
         `API hatası (${apiResponse.status})`;
 
-      return res.status(apiResponse.status).json({
+      return res.status(apiResponse.ok ? 400 : apiResponse.status).json({
         error: `Hata oluştu (${apiResponse.status}): ${apiMessage}`,
         details: payload
       });
     }
 
     const result =
-      payload?.result ||
-      payload?.bypassed ||
-      payload?.destination ||
-      payload?.url ||
-      payload?.key ||
+      payload?.data?.key ||
+      payload?.data?.url ||
+      payload?.data?.result ||
       payload?.data ||
+      payload?.result ||
+      payload?.url ||
       payload;
 
     return res.json({
