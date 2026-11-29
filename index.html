@@ -37,10 +37,10 @@
       position: relative;
     }
 
-    @keyframes introFadeUp {
+    @keyframes screenIn {
       from {
         opacity: 0;
-        transform: translateY(18px) scale(0.985);
+        transform: translateY(16px) scale(0.985);
       }
       to {
         opacity: 1;
@@ -68,7 +68,6 @@
       pointer-events: none;
     }
 
-    /* Hidden YouTube Player Container */
     .yt-player-holder {
       position: fixed;
       width: 1px;
@@ -176,7 +175,7 @@
       color: var(--muted);
     }
 
-    /* Center Hero & Tool Container */
+    /* Stage Container */
     .main-stage {
       position: relative;
       z-index: 10;
@@ -186,7 +185,20 @@
       align-items: center;
       justify-content: flex-start;
       padding: 78px 20px 100px;
+    }
+
+    /* Home Screen */
+    .home-screen {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
+      animation: screenIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .home-screen.hidden {
+      display: none;
     }
 
     .hero-title {
@@ -197,7 +209,6 @@
       color: var(--purple-bright);
       text-shadow: 0 0 35px rgba(168, 85, 247, 0.35);
       margin-bottom: 12px;
-      animation: introFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
     }
 
     .hero-caption {
@@ -206,7 +217,6 @@
       color: var(--muted);
       max-width: 540px;
       line-height: 1.5;
-      animation: introFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
     }
 
     .hero-caption .bold-clean-tools {
@@ -215,59 +225,60 @@
       letter-spacing: 0.2px;
     }
 
-    /* Active Section Box */
-    .tool-panel {
+    /* Dedicated Screen Views */
+    .screen-view {
       display: none;
       width: 100%;
-      max-width: 580px;
-      margin-top: 28px;
-      padding: 24px;
+      max-width: 600px;
+      margin-top: 12px;
+      padding: 26px;
       border-radius: 16px;
       background: var(--bg-card);
       border: 1.5px solid var(--border);
       backdrop-filter: blur(12px);
       box-shadow: 0 24px 65px rgba(0, 0, 0, 0.65);
       text-align: left;
-      animation: introFadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: screenIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .tool-panel.active {
+    .screen-view.active {
       display: block;
     }
 
-    .panel-top {
+    .screen-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
       margin-bottom: 14px;
     }
 
-    .panel-heading {
-      font-size: 18px;
+    .screen-heading {
+      font-size: 20px;
       font-weight: 700;
       color: var(--white);
     }
 
-    .close-btn {
+    .back-btn {
       background: transparent;
       border: 1px solid var(--border);
       color: var(--muted);
       border-radius: 8px;
-      padding: 4px 10px;
+      padding: 5px 12px;
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
-    .close-btn:hover {
+    .back-btn:hover {
       color: var(--white);
       border-color: var(--purple-bright);
     }
 
-    .panel-desc {
+    .screen-desc {
       font-size: 13px;
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .input-row {
@@ -369,7 +380,7 @@
       bottom: 22px;
       left: 26px;
       z-index: 20;
-      animation: introFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+      animation: screenIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
     }
 
     .music-btn {
@@ -432,7 +443,7 @@
       align-items: center;
       gap: 10px;
       z-index: 20;
-      animation: introFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+      animation: screenIn 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
     }
 
     .social-chip {
@@ -528,16 +539,16 @@
     </div>
 
     <div class="nav-links">
-      <button class="nav-item" data-panel="bypass" type="button">Delta Bypass</button>
-      <button class="nav-item" data-panel="soon1" type="button">
+      <button class="nav-item" data-screen="bypass" type="button">Delta Bypass</button>
+      <button class="nav-item" data-screen="soon1" type="button">
         <span>Soon</span>
         <span class="soon-pill">Soon</span>
       </button>
-      <button class="nav-item" data-panel="soon2" type="button">
+      <button class="nav-item" data-screen="soon2" type="button">
         <span>Soon</span>
         <span class="soon-pill">Soon</span>
       </button>
-      <button class="nav-item" data-panel="soon3" type="button">
+      <button class="nav-item" data-screen="soon3" type="button">
         <span>Soon</span>
         <span class="soon-pill">Soon</span>
       </button>
@@ -545,16 +556,19 @@
   </nav>
 
   <main class="main-stage">
-    <h1 class="hero-title">Scripts &amp; Executors</h1>
-    <p class="hero-caption"><strong class="bold-clean-tools">Clean tools</strong>, smooth execution, and fast access built for LFSHub.</p>
+    <!-- Home Screen -->
+    <div class="home-screen" id="homeScreen">
+      <h1 class="hero-title">Scripts &amp; Executors</h1>
+      <p class="hero-caption"><strong class="bold-clean-tools">Clean tools</strong>, smooth execution, and fast access built for LFSHub.</p>
+    </div>
 
-    <!-- Delta Bypass Panel -->
-    <section class="tool-panel" id="panel-bypass">
-      <div class="panel-top">
-        <h2 class="panel-heading">Delta Bypass</h2>
-        <button class="close-btn" data-close type="button">Close</button>
+    <!-- Delta Bypass Screen -->
+    <section class="screen-view" id="screen-bypass">
+      <div class="screen-top">
+        <h2 class="screen-heading">Delta Bypass</h2>
+        <button class="back-btn" data-back type="button">Back</button>
       </div>
-      <p class="panel-desc">Paste your link below to resolve your key or target URL.</p>
+      <p class="screen-desc">Paste your link below to resolve your key or target URL.</p>
       <div class="input-row">
         <input
           id="urlInput"
@@ -571,36 +585,36 @@
       </div>
     </section>
 
-    <!-- Soon Panels -->
-    <section class="tool-panel" id="panel-soon1">
-      <div class="panel-top">
-        <h2 class="panel-heading">Soon</h2>
-        <button class="close-btn" data-close type="button">Close</button>
+    <!-- Soon Screens -->
+    <section class="screen-view" id="screen-soon1">
+      <div class="screen-top">
+        <h2 class="screen-heading">Soon</h2>
+        <button class="back-btn" data-back type="button">Back</button>
       </div>
-      <p class="panel-desc">This LFSHub module is coming soon.</p>
+      <p class="screen-desc">This LFSHub module is coming soon.</p>
     </section>
 
-    <section class="tool-panel" id="panel-soon2">
-      <div class="panel-top">
-        <h2 class="panel-heading">Soon</h2>
-        <button class="close-btn" data-close type="button">Close</button>
+    <section class="screen-view" id="screen-soon2">
+      <div class="screen-top">
+        <h2 class="screen-heading">Soon</h2>
+        <button class="back-btn" data-back type="button">Back</button>
       </div>
-      <p class="panel-desc">This LFSHub module is coming soon.</p>
+      <p class="screen-desc">This LFSHub module is coming soon.</p>
     </section>
 
-    <section class="tool-panel" id="panel-soon3">
-      <div class="panel-top">
-        <h2 class="panel-heading">Soon</h2>
-        <button class="close-btn" data-close type="button">Close</button>
+    <section class="screen-view" id="screen-soon3">
+      <div class="screen-top">
+        <h2 class="screen-heading">Soon</h2>
+        <button class="back-btn" data-back type="button">Back</button>
       </div>
-      <p class="panel-desc">This LFSHub module is coming soon.</p>
+      <p class="screen-desc">This LFSHub module is coming soon.</p>
     </section>
   </main>
 
   <div class="bottom-left">
     <button class="music-btn playing" id="musicToggleBtn" type="button" aria-pressed="true">
       <span class="music-dot"></span>
-      <span id="musicLabel">Music: ON (20%)</span>
+      <span id="musicLabel">Music: ON</span>
     </button>
   </div>
 
@@ -617,7 +631,7 @@
     const INSTAGRAM_URL = "https://www.instagram.com/";
     const LOGO_IMG_URL = "";
     const YT_VIDEO_ID = "l_nZO3JVaq8";
-    const INITIAL_VOLUME = 20;
+    const INITIAL_VOLUME = 5;
 
     document.getElementById("discordLink").href = DISCORD_URL;
     document.getElementById("tiktokLink").href = TIKTOK_URL;
@@ -633,7 +647,7 @@
       };
     }
 
-    // YouTube Background Music (Starts at 0s, 20% volume)
+    // YouTube Background Music (Starts at 0s, 5% volume)
     const musicToggleBtn = document.getElementById("musicToggleBtn");
     const musicLabel = document.getElementById("musicLabel");
     let ytPlayer = null;
@@ -644,23 +658,11 @@
       if (isMusicOn) {
         musicToggleBtn.classList.add("playing");
         musicToggleBtn.setAttribute("aria-pressed", "true");
-        musicLabel.textContent = "Music: ON (20%)";
+        musicLabel.textContent = "Music: ON";
       } else {
         musicToggleBtn.classList.remove("playing");
         musicToggleBtn.setAttribute("aria-pressed", "false");
         musicLabel.textContent = "Music: OFF";
-      }
-    }
-
-    function applyPlaybackState() {
-      if (!ytPlayer || !isPlayerReady) return;
-      ytPlayer.setVolume(INITIAL_VOLUME);
-      if (isMusicOn) {
-        ytPlayer.unMute();
-        ytPlayer.seekTo(0, true);
-        ytPlayer.playVideo();
-      } else {
-        ytPlayer.pauseVideo();
       }
     }
 
@@ -710,7 +712,6 @@
 
     loadYouTubeApi();
 
-    // Unlock audio at 20% volume on first user interaction if browser autoplay blocked sound
     function unlockAudioOnFirstInteraction(e) {
       if (e.target && e.target.closest && e.target.closest("#musicToggleBtn")) return;
       if (isMusicOn && ytPlayer && isPlayerReady) {
@@ -811,39 +812,39 @@
     }
     drawNetwork();
 
-    // Panel Navigation
+    // Screen Switching Navigation
     const navItems = document.querySelectorAll(".nav-item");
-    const panels = document.querySelectorAll(".tool-panel");
+    const screens = document.querySelectorAll(".screen-view");
+    const homeScreen = document.getElementById("homeScreen");
     const homeBrand = document.getElementById("homeBrand");
 
-    function openPanel(name) {
-      const target = document.getElementById("panel-" + name);
-      const isAlreadyOpen = target && target.classList.contains("active");
+    function showHomeScreen() {
+      navItems.forEach((n) => n.classList.remove("active"));
+      screens.forEach((s) => s.classList.remove("active"));
+      homeScreen.classList.remove("hidden");
+    }
+
+    function openScreen(name) {
+      const targetScreen = document.getElementById("screen-" + name);
+      if (!targetScreen) return;
 
       navItems.forEach((n) => n.classList.remove("active"));
-      panels.forEach((p) => p.classList.remove("active"));
+      screens.forEach((s) => s.classList.remove("active"));
+      homeScreen.classList.add("hidden");
 
-      if (!target || isAlreadyOpen) return;
-
-      target.classList.add("active");
-      const matchedNav = document.querySelector(`.nav-item[data-panel="${name}"]`);
+      targetScreen.classList.add("active");
+      const matchedNav = document.querySelector(`.nav-item[data-screen="${name}"]`);
       if (matchedNav) matchedNav.classList.add("active");
     }
 
     navItems.forEach((btn) => {
-      btn.addEventListener("click", () => openPanel(btn.dataset.panel));
+      btn.addEventListener("click", () => openScreen(btn.dataset.screen));
     });
 
-    homeBrand.addEventListener("click", () => {
-      navItems.forEach((n) => n.classList.remove("active"));
-      panels.forEach((p) => p.classList.remove("active"));
-    });
+    homeBrand.addEventListener("click", showHomeScreen);
 
-    document.querySelectorAll("[data-close]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        navItems.forEach((n) => n.classList.remove("active"));
-        panels.forEach((p) => p.classList.remove("active"));
-      });
+    document.querySelectorAll("[data-back]").forEach((btn) => {
+      btn.addEventListener("click", showHomeScreen);
     });
 
     // Bypass Logic
