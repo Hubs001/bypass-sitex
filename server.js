@@ -49,7 +49,6 @@ app.post("/api/bypass", async (req, res) => {
     targetEndpoint.searchParams.set("key", BYPASS_API_KEY);
 
     const headers = {
-      "Content-Type": "application/json",
       "Accept": "application/json",
       "User-Agent": "LFS-Hub-Bypass/1.0",
       "x-api-key": BYPASS_API_KEY,
@@ -58,14 +57,8 @@ app.post("/api/bypass", async (req, res) => {
     };
 
     const apiResponse = await fetch(targetEndpoint.toString(), {
-      method: "POST",
-      headers,
-      body: JSON.stringify({
-        url: rawUrl,
-        apiKey: BYPASS_API_KEY,
-        api_key: BYPASS_API_KEY,
-        key: BYPASS_API_KEY
-      })
+      method: "GET",
+      headers
     });
 
     const contentType = apiResponse.headers.get("content-type") || "";
