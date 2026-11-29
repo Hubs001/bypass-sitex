@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LFSHub — Bypass</title>
+  <title>LFSHub</title>
   <style>
     :root {
       --bg-outer: #08060e;
-      --bg-sidebar: #110c1e;
-      --bg-main: #140f24;
+      --bg-sidebar: #100b1d;
+      --bg-card: #140f24;
       --bg-input: #0b0814;
       --border: #2c204b;
       --purple: #8b5cf6;
@@ -31,8 +31,8 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 22% 18%, rgba(139, 92, 246, 0.18), transparent 42%),
-        radial-gradient(circle at 80% 82%, rgba(168, 85, 247, 0.14), transparent 45%),
+        radial-gradient(circle at 20% 18%, rgba(139, 92, 246, 0.18), transparent 42%),
+        radial-gradient(circle at 82% 82%, rgba(168, 85, 247, 0.14), transparent 45%),
         var(--bg-outer);
       color: var(--white);
       display: flex;
@@ -43,18 +43,18 @@
 
     .app-frame {
       width: 100%;
-      max-width: 880px;
-      min-height: 500px;
-      background: var(--bg-main);
+      max-width: 900px;
+      min-height: 520px;
+      background: var(--bg-card);
       border: 1.5px solid var(--border);
       border-radius: 18px;
       overflow: hidden;
       display: grid;
-      grid-template-columns: 220px 1fr;
+      grid-template-columns: 225px 1fr;
       box-shadow: 0 26px 75px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(168, 85, 247, 0.12);
     }
 
-    /* Left Sidebar */
+    /* Left Menu */
     .sidebar {
       background: var(--bg-sidebar);
       border-right: 1.5px solid var(--border);
@@ -104,24 +104,22 @@
       color: var(--muted);
     }
 
-    /* Right Workspace */
+    /* Right Canvas */
     .workspace {
-      padding: 24px 28px;
+      padding: 26px 30px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      position: relative;
     }
 
-    .top-header {
+    .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 18px;
     }
 
     .lfshub-logo {
-      font-size: 40px;
+      font-size: 42px;
       font-weight: 900;
       letter-spacing: 2px;
       line-height: 1;
@@ -133,21 +131,38 @@
       color: var(--purple-bright);
     }
 
+    /* Empty at start until a menu item is clicked */
+    .center-area {
+      flex: 1;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20px 0;
+    }
+
+    .center-area.visible {
+      display: flex;
+    }
+
     .page {
       display: none;
-      flex: 1;
     }
 
     .page.active {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+      display: block;
+    }
+
+    .page-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--white);
     }
 
     .page-sub {
       font-size: 13px;
       color: var(--muted);
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .input-row {
@@ -257,49 +272,37 @@
       background: rgba(168, 85, 247, 0.14);
     }
 
-    .soon-box {
-      text-align: center;
-      padding: 40px 20px;
-      border-radius: 14px;
-      border: 1px dashed rgba(192, 132, 252, 0.35);
-      background: rgba(168, 85, 247, 0.06);
-    }
-
-    .soon-box h2 {
-      font-size: 20px;
-      margin-bottom: 6px;
-    }
-
-    .soon-box p {
-      font-size: 13px;
+    .soon-text {
       color: var(--muted);
+      font-size: 14px;
     }
 
-    /* Bottom Right Discord Button */
-    .bottom-bar {
-      margin-top: 20px;
+    /* Bottom Right Social / Contact Links */
+    .bottom-right {
       display: flex;
       justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .discord-btn {
+    .social-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 11px 22px;
+      padding: 10px 18px;
       border-radius: 11px;
-      border: 1.5px solid rgba(192, 132, 252, 0.55);
+      border: 1.5px solid rgba(192, 132, 252, 0.5);
       background: var(--bg-input);
       color: var(--white);
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
       text-decoration: none;
-      letter-spacing: 0.3px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      letter-spacing: 0.2px;
       transition: all 0.15s ease;
     }
 
-    .discord-btn:hover {
+    .social-btn:hover {
       background: linear-gradient(135deg, var(--purple-bright), #6d28d9);
       border-color: var(--white);
       transform: translateY(-1px);
@@ -325,13 +328,17 @@
       .input-row {
         flex-direction: column;
       }
+
+      .bottom-right {
+        justify-content: center;
+      }
     }
   </style>
 </head>
 <body>
   <div class="app-frame">
     <aside class="sidebar">
-      <button class="menu-btn active" data-page="delta" type="button">
+      <button class="menu-btn" data-page="delta" type="button">
         <span>delta bypass</span>
       </button>
       <button class="menu-btn" data-page="soon1" type="button">
@@ -349,70 +356,64 @@
     </aside>
 
     <main class="workspace">
-      <div class="top-header">
+      <div class="top-bar">
         <div class="lfshub-logo">LFS<span>Hub</span></div>
       </div>
 
-      <section class="page active" id="page-delta">
-        <p class="page-sub">Paste your link below to bypass and get your result.</p>
-        <div class="input-row">
-          <input
-            id="urlInput"
-            type="url"
-            placeholder="https://auth.platorelay.com/..."
-            autocomplete="off"
-          />
-          <button class="solve-btn" id="solveBtn" type="button">Bypass</button>
-        </div>
+      <div class="center-area" id="centerArea">
+        <section class="page" id="page-delta">
+          <h1 class="page-title">delta bypass</h1>
+          <p class="page-sub">Paste your link below to get your key or destination.</p>
+          <div class="input-row">
+            <input
+              id="urlInput"
+              type="url"
+              placeholder="https://auth.platorelay.com/..."
+              autocomplete="off"
+            />
+            <button class="solve-btn" id="solveBtn" type="button">Bypass</button>
+          </div>
 
-        <div class="output-box" id="outputBox"></div>
-        <div class="action-bar" id="actionBar">
-          <button class="sec-btn" id="copyBtn" type="button">Copy</button>
-          <button class="sec-btn" id="clearBtn" type="button">Clear</button>
-        </div>
-      </section>
+          <div class="output-box" id="outputBox"></div>
+          <div class="action-bar" id="actionBar">
+            <button class="sec-btn" id="copyBtn" type="button">Copy</button>
+            <button class="sec-btn" id="clearBtn" type="button">Clear</button>
+          </div>
+        </section>
 
-      <section class="page" id="page-soon1">
-        <div class="soon-box">
-          <h2>Soon</h2>
-          <p>More tools are coming to LFSHub.</p>
-        </div>
-      </section>
+        <section class="page" id="page-soon1">
+          <p class="soon-text">Soon...</p>
+        </section>
 
-      <section class="page" id="page-soon2">
-        <div class="soon-box">
-          <h2>Soon</h2>
-          <p>More tools are coming to LFSHub.</p>
-        </div>
-      </section>
+        <section class="page" id="page-soon2">
+          <p class="soon-text">Soon...</p>
+        </section>
 
-      <section class="page" id="page-soon3">
-        <div class="soon-box">
-          <h2>Soon</h2>
-          <p>More tools are coming to LFSHub.</p>
-        </div>
-      </section>
+        <section class="page" id="page-soon3">
+          <p class="soon-text">Soon...</p>
+        </section>
+      </div>
 
-      <div class="bottom-bar">
-        <a
-          class="discord-btn"
-          id="discordLink"
-          href="https://discord.gg/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Discord
-        </a>
+      <div class="bottom-right">
+        <a class="social-btn" id="discordBtn" href="https://discord.gg/" target="_blank" rel="noopener noreferrer">Discord</a>
+        <a class="social-btn" id="tiktokBtn" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a class="social-btn" id="gmailBtn" href="mailto:example@gmail.com">Gmail</a>
       </div>
     </main>
   </div>
 
   <script>
-    const DISCORD_INVITE_URL = "https://discord.gg/";
-    document.getElementById("discordLink").href = DISCORD_INVITE_URL;
+    const DISCORD_URL = "https://discord.gg/";
+    const TIKTOK_URL = "https://www.tiktok.com/";
+    const GMAIL_ADDRESS = "example@gmail.com";
+
+    document.getElementById("discordBtn").href = DISCORD_URL;
+    document.getElementById("tiktokBtn").href = TIKTOK_URL;
+    document.getElementById("gmailBtn").href = `mailto:${GMAIL_ADDRESS}`;
 
     const menuButtons = document.querySelectorAll(".menu-btn");
     const pages = document.querySelectorAll(".page");
+    const centerArea = document.getElementById("centerArea");
     const urlInput = document.getElementById("urlInput");
     const solveBtn = document.getElementById("solveBtn");
     const outputBox = document.getElementById("outputBox");
@@ -424,9 +425,18 @@
 
     menuButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
+        const isAlreadyActive = btn.classList.contains("active");
+
         menuButtons.forEach((b) => b.classList.remove("active"));
         pages.forEach((p) => p.classList.remove("active"));
+
+        if (isAlreadyActive) {
+          centerArea.classList.remove("visible");
+          return;
+        }
+
         btn.classList.add("active");
+        centerArea.classList.add("visible");
         document.getElementById("page-" + btn.dataset.page).classList.add("active");
       });
     });
