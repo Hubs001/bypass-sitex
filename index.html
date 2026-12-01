@@ -189,7 +189,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 28px 18px 92px;
+      padding: 24px 18px 92px;
     }
 
     /* Home Screen */
@@ -247,12 +247,17 @@
       animation: screenIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    /* Fullscreen-like Wide Box for Scripts */
+    /* Borderless Full-Screen Scripts View */
     .screen-view.catalog-screen {
-      width: 96vw;
-      max-width: 1680px;
-      min-height: calc(100dvh - 185px);
-      padding: 26px 28px;
+      width: 100%;
+      max-width: none;
+      min-height: calc(100dvh - 150px);
+      padding: 12px 28px 24px;
+      border-radius: 0;
+      background: transparent;
+      border: none;
+      backdrop-filter: none;
+      box-shadow: none;
       display: none;
       flex-direction: column;
     }
@@ -271,12 +276,52 @@
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .scripts-header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .screen-heading {
       font-size: 22px;
       font-weight: 800;
       color: var(--white);
+    }
+
+    .game-boxes {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .game-filter-box {
+      padding: 6px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(18, 13, 34, 0.85);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .game-filter-box:hover {
+      color: var(--white);
+      border-color: var(--purple-bright);
+      background: rgba(168, 85, 247, 0.16);
+    }
+
+    .game-filter-box.active {
+      color: var(--white);
+      border-color: var(--purple-bright);
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(109, 40, 217, 0.35));
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.25);
     }
 
     .back-btn {
@@ -725,16 +770,19 @@
       }
 
       .main-stage {
-        padding: 20px 12px 24px;
+        padding: 16px 12px 24px;
         justify-content: flex-start;
       }
 
-      .screen-view,
-      .screen-view.catalog-screen {
-        width: 100%;
-        min-height: auto;
+      .screen-view {
         padding: 18px 14px;
         border-radius: 14px;
+      }
+
+      .screen-view.catalog-screen {
+        padding: 8px 4px 18px;
+        min-height: auto;
+        border-radius: 0;
       }
 
       .input-row {
@@ -857,10 +905,17 @@
       </div>
     </section>
 
-    <!-- Scripts Screen (Full-Width Box + 4-Column Grid) -->
+    <!-- Borderless Full-Screen Scripts View -->
     <section class="screen-view catalog-screen" id="screen-scripts">
       <div class="screen-top">
-        <h2 class="screen-heading">All scripts</h2>
+        <div class="scripts-header-left">
+          <h2 class="screen-heading">All scripts</h2>
+          <div class="game-boxes" id="gameBoxes">
+            <button class="game-filter-box" data-game="PS99" type="button">Ps99</button>
+            <button class="game-filter-box" data-game="MM2" type="button">Mm2</button>
+            <button class="game-filter-box" data-game="BF" type="button">BF</button>
+          </div>
+        </div>
         <button class="back-btn" data-back type="button">Back</button>
       </div>
 
@@ -951,15 +1006,15 @@
 
     /* =====================================================================
        SCRIPT EKLEME VE DÜZENLEME ALANI
-       Aşağıdaki SCRIPTS dizisinin içine kopyala-yapıştır yaparak istediğin
-       kadar kutu ekleyebilirsin.
+       - game  : "PS99", "MM2", "BF" vb.
        - title : Script adı
        - desc  : Script açıklaması
-       - image : Fotoğraf linki (boş bırakırsan isim görünür)
-       - code  : Script kodu (loadstring vb.)
+       - image : Fotoğraf linki
+       - code  : Script kodu
        ===================================================================== */
     const SCRIPTS = [
       {
+        game: "PS99",
         title: "Script İsim",
         desc: "Script açıklaması buraya yazılır.",
         image: "",
@@ -970,6 +1025,8 @@
     const scriptsGrid = document.getElementById("scriptsGrid");
     const noScriptsMsg = document.getElementById("noScriptsMsg");
     const scriptSearchInput = document.getElementById("scriptSearchInput");
+    const gameFilterBoxes = document.querySelectorAll(".game-filter-box");
+    let selectedGame = "";
 
     function escapeHtml(str) {
       return String(str)
@@ -983,10 +1040,14 @@
       const q = scriptSearchInput.value.trim().toLowerCase();
 
       const filtered = SCRIPTS.filter((item) => {
+        if (selectedGame && String(item.game || "").toUpperCase() !== selectedGame.toUpperCase()) {
+          return false;
+        }
         if (!q) return true;
         return (
           String(item.title || "").toLowerCase().includes(q) ||
-          String(item.desc || "").toLowerCase().includes(q)
+          String(item.desc || "").toLowerCase().includes(q) ||
+          String(item.game || "").toLowerCase().includes(q)
         );
       });
 
@@ -996,7 +1057,7 @@
         noScriptsMsg.style.display = "block";
         noScriptsMsg.textContent = SCRIPTS.length === 0
           ? "Henüz script eklenmedi."
-          : "Aramana uygun script bulunamadı.";
+          : "Bu filtreye veya aramaya uygun script bulunamadı.";
         return;
       }
 
@@ -1008,7 +1069,7 @@
 
         const thumbHtml = item.image
           ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />`
-          : `<span class="thumb-placeholder">${escapeHtml(item.title || "LFSHub")}</span>`;
+          : `<span class="thumb-placeholder">${escapeHtml(item.title || item.game || "LFSHub")}</span>`;
 
         card.innerHTML = `
           <div class="card-thumb">
@@ -1027,6 +1088,21 @@
         scriptsGrid.appendChild(card);
       });
     }
+
+    gameFilterBoxes.forEach((box) => {
+      box.addEventListener("click", () => {
+        const game = box.dataset.game;
+        if (selectedGame === game) {
+          selectedGame = "";
+          box.classList.remove("active");
+        } else {
+          selectedGame = game;
+          gameFilterBoxes.forEach((b) => b.classList.remove("active"));
+          box.classList.add("active");
+        }
+        renderScripts();
+      });
+    });
 
     scriptSearchInput.addEventListener("input", renderScripts);
     renderScripts();
