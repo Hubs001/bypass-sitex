@@ -247,6 +247,10 @@
       animation: screenIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
+    .screen-view.wide-screen {
+      max-width: 1120px;
+    }
+
     .screen-view.active {
       display: block;
     }
@@ -294,7 +298,8 @@
       gap: 10px;
     }
 
-    input[type="url"] {
+    input[type="url"],
+    input[type="text"] {
       flex: 1;
       min-width: 0;
       padding: 12px 14px;
@@ -306,7 +311,8 @@
       outline: none;
     }
 
-    input[type="url"]:focus {
+    input[type="url"]:focus,
+    input[type="text"]:focus {
       border-color: var(--purple-bright);
       box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.22);
     }
@@ -384,6 +390,120 @@
 
     .sec-btn:hover {
       border-color: var(--purple-bright);
+    }
+
+    /* Scripts Grid & Search */
+    .scripts-search-row {
+      margin-bottom: 18px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .scripts-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .script-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .script-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--purple-bright);
+      box-shadow: 0 10px 26px rgba(139, 92, 246, 0.18);
+    }
+
+    .script-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .script-game-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: #e9d5ff;
+      background: rgba(168, 85, 247, 0.18);
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .script-status {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #4ade80;
+    }
+
+    .script-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 5px;
+    }
+
+    .script-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .script-code-preview {
+      margin-top: 9px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: rgba(18, 13, 34, 0.9);
+      border: 1px solid rgba(168, 85, 247, 0.18);
+      font-family: Consolas, Monaco, monospace;
+      font-size: 11px;
+      color: #d8b4fe;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .copy-script-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border: none;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--purple-bright), #6d28d9);
+      color: var(--white);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+
+    .copy-script-btn:hover {
+      opacity: 0.92;
+    }
+
+    .copy-script-btn:active {
+      transform: scale(0.98);
+    }
+
+    .no-scripts-msg {
+      display: none;
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--muted);
+      font-size: 13px;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      background: rgba(11, 8, 20, 0.6);
     }
 
     /* Bottom Dock */
@@ -487,7 +607,13 @@
       box-shadow: 0 8px 20px var(--purple-glow);
     }
 
-    /* Mobile Layout Fixes */
+    /* Responsive Breakpoints */
+    @media (max-width: 980px) {
+      .scripts-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     @media (max-width: 768px) {
       .navbar {
         padding: 10px 14px;
@@ -550,6 +676,12 @@
         padding: 9px 12px;
       }
     }
+
+    @media (max-width: 520px) {
+      .scripts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -594,10 +726,7 @@
 
     <div class="nav-links">
       <button class="nav-item" data-screen="bypass" type="button">Delta Bypass</button>
-      <button class="nav-item" data-screen="soon1" type="button">
-        <span>Soon</span>
-        <span class="soon-pill">Soon</span>
-      </button>
+      <button class="nav-item" data-screen="scripts" type="button">Scripts</button>
       <button class="nav-item" data-screen="soon2" type="button">
         <span>Soon</span>
         <span class="soon-pill">Soon</span>
@@ -639,15 +768,28 @@
       </div>
     </section>
 
-    <!-- Soon Screens -->
-    <section class="screen-view" id="screen-soon1">
+    <!-- Scripts Screen (4-Column Grid + Search) -->
+    <section class="screen-view wide-screen" id="screen-scripts">
       <div class="screen-top">
-        <h2 class="screen-heading">Soon</h2>
+        <h2 class="screen-heading">Roblox Scripts</h2>
         <button class="back-btn" data-back type="button">Back</button>
       </div>
-      <p class="screen-desc">This LFSHub module is coming soon.</p>
+      <p class="screen-desc">Search by game or feature and copy any script with one click.</p>
+
+      <div class="scripts-search-row">
+        <input
+          id="scriptSearchInput"
+          type="text"
+          placeholder="Search scripts... (PS99, MM2, TSB, Blox Fruits)"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="scripts-grid" id="scriptsGrid"></div>
+      <div class="no-scripts-msg" id="noScriptsMsg">No scripts found matching your search.</div>
     </section>
 
+    <!-- Soon Screens -->
     <section class="screen-view" id="screen-soon2">
       <div class="screen-top">
         <h2 class="screen-heading">Soon</h2>
@@ -702,6 +844,127 @@
         svgEl.style.display = "none";
       };
     }
+
+    // Scripts List (Add new objects here to automatically show them in the 4-column grid)
+    const ROBLOX_SCRIPTS = [
+      {
+        game: "PS99",
+        title: "Pet Simulator 99 Hub",
+        desc: "Auto break, auto hatch, auto collect & anti-AFK farm.",
+        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/LFSHub/scripts/main/ps99.lua"))()'
+      },
+      {
+        game: "MM2",
+        title: "Murder Mystery 2 ESP",
+        desc: "Murderer/Sheriff ESP, coin farm & fast teleport tools.",
+        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/LFSHub/scripts/main/mm2.lua"))()'
+      },
+      {
+        game: "TSB",
+        title: "Strongest Battlegrounds",
+        desc: "Combo helper, player ESP, movement & FPS boost.",
+        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/LFSHub/scripts/main/tsb.lua"))()'
+      },
+      {
+        game: "Blox Fruits",
+        title: "Blox Fruits Auto Farm",
+        desc: "Fast level farm, mastery, raid helper & fruit notifier.",
+        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/LFSHub/scripts/main/bloxfruits.lua"))()'
+      },
+      {
+        game: "Universal",
+        title: "LFSHub Universal ESP",
+        desc: "Works across games with Box ESP, Anti-AFK & FPS Unlocker.",
+        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/LFSHub/scripts/main/universal.lua"))()'
+      },
+      {
+        game: "SAB",
+        title: "Steal a Brainrot Hub",
+        desc: "Speed boost, auto collect & quick escape utilities.",
+        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/LFSHub/scripts/main/sab.lua"))()'
+      },
+      {
+        game: "Pls Donate",
+        title: "Pls Donate Auto Booth",
+        desc: "Auto thank message, anti-AFK & booth customization.",
+        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/LFSHub/scripts/main/plsdonate.lua"))()'
+      },
+      {
+        game: "Rivals",
+        title: "Rivals Visual & Aim",
+        desc: "Clean ESP, crosshair overlay & smooth performance tweaks.",
+        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/LFSHub/scripts/main/rivals.lua"))()'
+      }
+    ];
+
+    const scriptsGrid = document.getElementById("scriptsGrid");
+    const noScriptsMsg = document.getElementById("noScriptsMsg");
+    const scriptSearchInput = document.getElementById("scriptSearchInput");
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderScripts(query = "") {
+      const q = query.trim().toLowerCase();
+      const filtered = ROBLOX_SCRIPTS.filter(
+        (item) =>
+          item.game.toLowerCase().includes(q) ||
+          item.title.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q)
+      );
+
+      scriptsGrid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        noScriptsMsg.style.display = "block";
+        return;
+      }
+
+      noScriptsMsg.style.display = "none";
+
+      filtered.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "script-card";
+        card.innerHTML = `
+          <div>
+            <div class="script-badge-row">
+              <span class="script-game-badge">${escapeHtml(item.game)}</span>
+              <span class="script-status">● Working</span>
+            </div>
+            <div class="script-title">${escapeHtml(item.title)}</div>
+            <div class="script-desc">${escapeHtml(item.desc)}</div>
+            <div class="script-code-preview">${escapeHtml(item.code)}</div>
+          </div>
+          <button class="copy-script-btn" type="button">Copy Script</button>
+        `;
+
+        const btn = card.querySelector(".copy-script-btn");
+        btn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(item.code);
+            btn.textContent = "Copied!";
+            setTimeout(() => {
+              btn.textContent = "Copy Script";
+            }, 1400);
+          } catch {
+            btn.textContent = "Copy Failed";
+          }
+        });
+
+        scriptsGrid.appendChild(card);
+      });
+    }
+
+    scriptSearchInput.addEventListener("input", (e) => {
+      renderScripts(e.target.value);
+    });
+
+    renderScripts();
 
     // YouTube Background Music (Starts at 0s, 5% volume)
     const musicToggleBtn = document.getElementById("musicToggleBtn");
@@ -916,14 +1179,6 @@
     const copyBtn = document.getElementById("copyBtn");
     const clearBtn = document.getElementById("clearBtn");
     let lastResult = "";
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
 
     function showError(msg) {
       outputBox.className = "output-box error";
