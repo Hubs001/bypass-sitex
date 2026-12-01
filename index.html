@@ -189,7 +189,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 44px 18px 90px;
+      padding: 36px 18px 92px;
     }
 
     /* Home Screen */
@@ -247,8 +247,9 @@
       animation: screenIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .screen-view.wide-screen {
-      max-width: 1120px;
+    .screen-view.catalog-screen {
+      max-width: 1240px;
+      padding: 24px;
     }
 
     .screen-view.active {
@@ -260,17 +261,17 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     .screen-heading {
-      font-size: 19px;
-      font-weight: 700;
+      font-size: 20px;
+      font-weight: 800;
       color: var(--white);
     }
 
     .back-btn {
-      background: rgba(11, 8, 20, 0.8);
+      background: rgba(11, 8, 20, 0.85);
       border: 1px solid var(--border);
       color: var(--muted);
       border-radius: 8px;
@@ -289,7 +290,7 @@
     .screen-desc {
       font-size: 13px;
       color: var(--muted);
-      margin-bottom: 15px;
+      margin-bottom: 16px;
       line-height: 1.45;
     }
 
@@ -299,20 +300,26 @@
     }
 
     input[type="url"],
-    input[type="text"] {
-      flex: 1;
-      min-width: 0;
-      padding: 12px 14px;
+    input[type="text"],
+    select.sort-select {
+      padding: 11px 14px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg-input);
       color: var(--white);
-      font-size: 14px;
+      font-size: 13.5px;
       outline: none;
     }
 
+    input[type="url"],
+    input[type="text"] {
+      flex: 1;
+      min-width: 0;
+    }
+
     input[type="url"]:focus,
-    input[type="text"]:focus {
+    input[type="text"]:focus,
+    select.sort-select:focus {
       border-color: var(--purple-bright);
       box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.22);
     }
@@ -392,118 +399,308 @@
       border-color: var(--purple-bright);
     }
 
-    /* Scripts Grid & Search */
-    .scripts-search-row {
-      margin-bottom: 18px;
+    /* Catalog Toolbar (Filter Chips + Search + Sort) */
+    .catalog-toolbar {
       display: flex;
-      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(168, 85, 247, 0.16);
     }
 
+    .filter-chips {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-chip:hover {
+      color: var(--white);
+      border-color: rgba(192, 132, 252, 0.5);
+    }
+
+    .filter-chip.active {
+      color: var(--white);
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.35), rgba(109, 40, 217, 0.35));
+      border-color: var(--purple-bright);
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.22);
+    }
+
+    .catalog-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 320px;
+      max-width: 480px;
+    }
+
+    /* 4-Column Script Cards Grid */
     .scripts-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      gap: 16px;
     }
 
     .script-card {
       background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 15px;
+      border-radius: 14px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
+      cursor: pointer;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .script-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
       border-color: var(--purple-bright);
-      box-shadow: 0 10px 26px rgba(139, 92, 246, 0.18);
+      box-shadow: 0 12px 28px rgba(139, 92, 246, 0.22);
     }
 
-    .script-badge-row {
+    .card-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      background: linear-gradient(135deg, #1b1133, #0e091c);
+      overflow: hidden;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 8px;
+      justify-content: center;
     }
 
-    .script-game-badge {
-      font-size: 11px;
-      font-weight: 700;
-      color: #e9d5ff;
-      background: rgba(168, 85, 247, 0.18);
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-placeholder {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      color: rgba(233, 213, 255, 0.45);
+      text-transform: uppercase;
+    }
+
+    .thumb-badge-top-left {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(9, 7, 16, 0.82);
       border: 1px solid rgba(192, 132, 252, 0.35);
-      padding: 3px 8px;
-      border-radius: 999px;
-    }
-
-    .script-status {
+      color: #f3e8ff;
       font-size: 10.5px;
       font-weight: 700;
-      color: #4ade80;
+      padding: 3px 8px;
+      border-radius: 7px;
+      backdrop-filter: blur(6px);
     }
 
-    .script-title {
-      font-size: 15px;
+    .thumb-badge-top-right {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 7px;
+      backdrop-filter: blur(6px);
+    }
+
+    .badge-keyless {
+      background: rgba(34, 197, 94, 0.22);
+      border: 1px solid rgba(74, 222, 128, 0.5);
+      color: #86efac;
+    }
+
+    .badge-key {
+      background: rgba(234, 179, 8, 0.2);
+      border: 1px solid rgba(250, 204, 21, 0.48);
+      color: #fde047;
+    }
+
+    .card-body {
+      padding: 12px 13px 13px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .game-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      width: fit-content;
+      max-width: 100%;
+      font-size: 10.5px;
       font-weight: 700;
-      color: var(--white);
-      margin-bottom: 5px;
-    }
-
-    .script-desc {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.45;
-    }
-
-    .script-code-preview {
-      margin-top: 9px;
-      padding: 7px 9px;
-      border-radius: 8px;
-      background: rgba(18, 13, 34, 0.9);
-      border: 1px solid rgba(168, 85, 247, 0.18);
-      font-family: Consolas, Monaco, monospace;
-      font-size: 11px;
-      color: #d8b4fe;
+      color: #e9d5ff;
+      background: rgba(168, 85, 247, 0.14);
+      border: 1px solid rgba(192, 132, 252, 0.25);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .copy-script-btn {
-      width: 100%;
-      padding: 9px 12px;
-      border: none;
-      border-radius: 9px;
-      background: linear-gradient(135deg, var(--purple-bright), #6d28d9);
-      color: var(--white);
-      font-size: 12.5px;
+    .script-card-title {
+      font-size: 14px;
       font-weight: 700;
-      cursor: pointer;
-      transition: opacity 0.15s ease, transform 0.12s ease;
+      color: var(--white);
+      line-height: 1.32;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
-    .copy-script-btn:hover {
-      opacity: 0.92;
+    .script-card-desc {
+      margin-top: 4px;
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.38;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
 
-    .copy-script-btn:active {
-      transform: scale(0.98);
+    .card-footer-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(168, 85, 247, 0.12);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .author-name {
+      font-weight: 600;
+      color: #dcd4f5;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stats-pair {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      font-weight: 700;
     }
 
     .no-scripts-msg {
       display: none;
       text-align: center;
-      padding: 28px 14px;
+      padding: 36px 14px;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 13.5px;
       border: 1px dashed var(--border);
       border-radius: 12px;
       background: rgba(11, 8, 20, 0.6);
+    }
+
+    /* Script Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(5, 4, 10, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 540px;
+      background: var(--bg-card);
+      border: 1.5px solid rgba(192, 132, 252, 0.45);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.8);
+      animation: screenIn 0.22s ease both;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .modal-close {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      color: var(--white);
+      border-color: var(--purple-bright);
+    }
+
+    .modal-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .code-box {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      color: #e9d5ff;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 12px;
+      line-height: 1.45;
+      word-break: break-all;
+      margin-bottom: 12px;
     }
 
     /* Bottom Dock */
@@ -608,7 +805,7 @@
     }
 
     /* Responsive Breakpoints */
-    @media (max-width: 980px) {
+    @media (max-width: 1060px) {
       .scripts-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -639,17 +836,20 @@
       }
 
       .main-stage {
-        padding: 32px 14px 24px;
+        padding: 28px 14px 24px;
         justify-content: flex-start;
       }
 
-      .screen-view {
-        padding: 18px 16px;
+      .screen-view,
+      .screen-view.catalog-screen {
+        padding: 18px 14px;
         border-radius: 14px;
       }
 
-      .input-row {
+      .input-row,
+      .catalog-controls {
         flex-direction: column;
+        max-width: 100%;
       }
 
       .bypass-btn {
@@ -768,25 +968,39 @@
       </div>
     </section>
 
-    <!-- Scripts Screen (4-Column Grid + Search) -->
-    <section class="screen-view wide-screen" id="screen-scripts">
+    <!-- Scripts Catalog Screen -->
+    <section class="screen-view catalog-screen" id="screen-scripts">
       <div class="screen-top">
-        <h2 class="screen-heading">Roblox Scripts</h2>
+        <h2 class="screen-heading">All scripts</h2>
         <button class="back-btn" data-back type="button">Back</button>
       </div>
-      <p class="screen-desc">Search by game or feature and copy any script with one click.</p>
 
-      <div class="scripts-search-row">
-        <input
-          id="scriptSearchInput"
-          type="text"
-          placeholder="Search scripts... (PS99, MM2, TSB, Blox Fruits)"
-          autocomplete="off"
-        />
+      <div class="catalog-toolbar">
+        <div class="filter-chips" id="filterChips">
+          <button class="filter-chip active" data-filter="all" type="button">All</button>
+          <button class="filter-chip" data-filter="keyless" type="button">Keyless</button>
+          <button class="filter-chip" data-filter="verified" type="button">Verified</button>
+          <button class="filter-chip" data-filter="openSource" type="button">Open source</button>
+        </div>
+
+        <div class="catalog-controls">
+          <input
+            id="scriptSearchInput"
+            type="text"
+            placeholder="Search script or game..."
+            autocomplete="off"
+          />
+          <select id="scriptSortSelect" class="sort-select" aria-label="Sort scripts">
+            <option value="recommended">Recommended</option>
+            <option value="views">Most Views</option>
+            <option value="likes">Most Likes</option>
+            <option value="newest">Newest</option>
+          </select>
+        </div>
       </div>
 
       <div class="scripts-grid" id="scriptsGrid"></div>
-      <div class="no-scripts-msg" id="noScriptsMsg">No scripts found matching your search.</div>
+      <div class="no-scripts-msg" id="noScriptsMsg">No scripts found matching your filter or search.</div>
     </section>
 
     <!-- Soon Screens -->
@@ -807,6 +1021,25 @@
     </section>
   </main>
 
+  <!-- Script Detail Modal -->
+  <div class="modal-backdrop" id="scriptModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="game-pill" id="modalGame">Game</div>
+          <h3 class="modal-title" id="modalTitle">Script Title</h3>
+        </div>
+        <button class="modal-close" id="closeModalBtn" type="button">✕</button>
+      </div>
+      <p class="modal-sub" id="modalDesc"></p>
+      <div class="code-box" id="modalCode"></div>
+      <div class="action-bar show" style="margin-top:0;">
+        <button class="bypass-btn" id="modalCopyBtn" type="button" style="padding:9px 18px; font-size:13px;">Copy Script</button>
+        <button class="sec-btn" id="modalCloseBottomBtn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
   <div class="bottom-dock">
     <div class="bottom-left">
       <button class="music-btn playing" id="musicToggleBtn" type="button" aria-pressed="true">
@@ -823,11 +1056,12 @@
   </div>
 
   <script>
-    // Links & Optional External Logo URL
+    // Links & Optional External Logo / JSON URLs
     const DISCORD_URL = "https://discord.gg/";
     const TIKTOK_URL = "https://www.tiktok.com/";
     const INSTAGRAM_URL = "https://www.instagram.com/";
     const LOGO_IMG_URL = "";
+    const SCRIPTS_JSON_URL = ""; // İstersen "./scripts.json" veya raw JSON linki yazabilirsin
     const YT_VIDEO_ID = "l_nZO3JVaq8";
     const INITIAL_VOLUME = 5;
 
@@ -845,61 +1079,99 @@
       };
     }
 
-    // Scripts List (Add new objects here to automatically show them in the 4-column grid)
-    const ROBLOX_SCRIPTS = [
+    /*
+      HIZLI ÖZELLEŞTİRME REHBERİ:
+      Yeni script eklemek için aşağıdaki ROBLOX_SCRIPTS dizisine yeni obje eklemen yeterli.
+      Alanlar:
+      - id: benzersiz numara
+      - timeLabel: kartın sol üstündeki etiket (örn: "Bumped 1min ago" veya "10m ago")
+      - image: görsel URL'si (boş bırakırsan otomatik mor placeholder görünür)
+      - game: oyun adı
+      - title: script başlığı
+      - desc: kısa açıklama
+      - author: yapımcı adı
+      - keyless: true / false (sağ üstte Keyless veya Key gösterir)
+      - verified: true / false ("Verified" filtresinde çıkar)
+      - openSource: true / false ("Open source" filtresinde çıkar)
+      - views: görüntülenme sayısı (örn: 6700 -> "6.7K")
+      - likes: beğeni/favori sayısı
+      - order: "Recommended" sırası (düşük sayı en üstte)
+      - code: kopyalanacak loadstring kodu
+    */
+    let ROBLOX_SCRIPTS = [
       {
-        game: "PS99",
-        title: "Pet Simulator 99 Hub",
-        desc: "Auto break, auto hatch, auto collect & anti-AFK farm.",
+        id: 1,
+        timeLabel: "Bumped 1min ago",
+        image: "",
+        game: "Pet Simulator 99",
+        title: "LFSHub PS99 - Auto Farm, Auto Hatch, Gems",
+        desc: "Fast breaking, auto egg hatch, merchant & anti-AFK support.",
+        author: "LFSHub",
+        keyless: true,
+        verified: true,
+        openSource: false,
+        views: 12400,
+        likes: 4200,
+        order: 1,
         code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/LFSHub/scripts/main/ps99.lua"))()'
       },
       {
-        game: "MM2",
-        title: "Murder Mystery 2 ESP",
-        desc: "Murderer/Sheriff ESP, coin farm & fast teleport tools.",
+        id: 2,
+        timeLabel: "Bumped 8min ago",
+        image: "",
+        game: "Murder Mystery 2",
+        title: "LFSHub MM2 - Sheriff/Murder ESP, Autofarm",
+        desc: "Role ESP, coin collector, gun drop helper & smooth movement.",
+        author: "LFSHub",
+        keyless: true,
+        verified: true,
+        openSource: false,
+        views: 8900,
+        likes: 3100,
+        order: 2,
         code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/LFSHub/scripts/main/mm2.lua"))()'
       },
       {
-        game: "TSB",
-        title: "Strongest Battlegrounds",
-        desc: "Combo helper, player ESP, movement & FPS boost.",
+        id: 3,
+        timeLabel: "24min ago",
+        image: "",
+        game: "The Strongest Battlegrounds",
+        title: "LFSHub TSB - Combo Helper, ESP, FPS Boost",
+        desc: "Clean combat utilities, target ESP & low-end PC optimization.",
+        author: "lifeless_lk",
+        keyless: false,
+        verified: true,
+        openSource: false,
+        views: 5400,
+        likes: 1850,
+        order: 3,
         code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/LFSHub/scripts/main/tsb.lua"))()'
       },
       {
-        game: "Blox Fruits",
-        title: "Blox Fruits Auto Farm",
-        desc: "Fast level farm, mastery, raid helper & fruit notifier.",
-        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/LFSHub/scripts/main/bloxfruits.lua"))()'
-      },
-      {
+        id: 4,
+        timeLabel: "41min ago",
+        image: "",
         game: "Universal",
-        title: "LFSHub Universal ESP",
-        desc: "Works across games with Box ESP, Anti-AFK & FPS Unlocker.",
-        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/LFSHub/scripts/main/universal.lua"))()'
-      },
-      {
-        game: "SAB",
-        title: "Steal a Brainrot Hub",
-        desc: "Speed boost, auto collect & quick escape utilities.",
-        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/LFSHub/scripts/main/sab.lua"))()'
-      },
-      {
-        game: "Pls Donate",
-        title: "Pls Donate Auto Booth",
-        desc: "Auto thank message, anti-AFK & booth customization.",
-        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/LFSHub/scripts/main/plsdonate.lua"))()'
-      },
-      {
-        game: "Rivals",
-        title: "Rivals Visual & Aim",
-        desc: "Clean ESP, crosshair overlay & smooth performance tweaks.",
-        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/LFSHub/scripts/main/rivals.lua"))()'
+        title: "Open Source Anti-AFK & FPS Unlocker",
+        desc: "Lightweight open-source utility script for any Roblox game.",
+        author: "LFSHub",
+        keyless: true,
+        verified: false,
+        openSource: true,
+        views: 3250,
+        likes: 980,
+        order: 4,
+        code: 'loadstring(game:HttpGet("https://raw.githubusercontent.com/LFSHub/scripts/main/anti-afk.lua"))()'
       }
     ];
 
     const scriptsGrid = document.getElementById("scriptsGrid");
     const noScriptsMsg = document.getElementById("noScriptsMsg");
     const scriptSearchInput = document.getElementById("scriptSearchInput");
+    const scriptSortSelect = document.getElementById("scriptSortSelect");
+    const filterChips = document.querySelectorAll(".filter-chip");
+
+    let activeFilter = "all";
 
     function escapeHtml(str) {
       return String(str)
@@ -909,62 +1181,161 @@
         .replace(/"/g, "&quot;");
     }
 
-    function renderScripts(query = "") {
-      const q = query.trim().toLowerCase();
-      const filtered = ROBLOX_SCRIPTS.filter(
-        (item) =>
-          item.game.toLowerCase().includes(q) ||
-          item.title.toLowerCase().includes(q) ||
-          item.desc.toLowerCase().includes(q)
-      );
+    function formatCount(num) {
+      const n = Number(num) || 0;
+      if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, "") + "M";
+      if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, "") + "K";
+      return String(n);
+    }
 
+    function getFilteredAndSortedScripts() {
+      const q = scriptSearchInput.value.trim().toLowerCase();
+      const sortMode = scriptSortSelect.value;
+
+      const list = ROBLOX_SCRIPTS.filter((item) => {
+        if (activeFilter === "keyless" && !item.keyless) return false;
+        if (activeFilter === "verified" && !item.verified) return false;
+        if (activeFilter === "openSource" && !item.openSource) return false;
+
+        if (!q) return true;
+        return (
+          String(item.title || "").toLowerCase().includes(q) ||
+          String(item.game || "").toLowerCase().includes(q) ||
+          String(item.author || "").toLowerCase().includes(q) ||
+          String(item.desc || "").toLowerCase().includes(q)
+        );
+      });
+
+      list.sort((a, b) => {
+        if (sortMode === "views") return (b.views || 0) - (a.views || 0);
+        if (sortMode === "likes") return (b.likes || 0) - (a.likes || 0);
+        if (sortMode === "newest") return (b.id || 0) - (a.id || 0);
+        return (a.order || 999) - (b.order || 999);
+      });
+
+      return list;
+    }
+
+    function renderScripts() {
+      const items = getFilteredAndSortedScripts();
       scriptsGrid.innerHTML = "";
 
-      if (filtered.length === 0) {
+      if (items.length === 0) {
         noScriptsMsg.style.display = "block";
         return;
       }
 
       noScriptsMsg.style.display = "none";
 
-      filtered.forEach((item) => {
-        const card = document.createElement("div");
+      items.forEach((item) => {
+        const card = document.createElement("article");
         card.className = "script-card";
+
+        const keyBadgeClass = item.keyless ? "badge-keyless" : "badge-key";
+        const keyBadgeText = item.keyless ? "⚡ Keyless" : "🔑 Key";
+
+        const thumbHtml = item.image
+          ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" loading="lazy" />`
+          : `<span class="thumb-placeholder">${escapeHtml(item.game || "LFSHub")}</span>`;
+
         card.innerHTML = `
-          <div>
-            <div class="script-badge-row">
-              <span class="script-game-badge">${escapeHtml(item.game)}</span>
-              <span class="script-status">● Working</span>
-            </div>
-            <div class="script-title">${escapeHtml(item.title)}</div>
-            <div class="script-desc">${escapeHtml(item.desc)}</div>
-            <div class="script-code-preview">${escapeHtml(item.code)}</div>
+          <div class="card-thumb">
+            ${thumbHtml}
+            ${item.timeLabel ? `<span class="thumb-badge-top-left">${escapeHtml(item.timeLabel)}</span>` : ""}
+            <span class="thumb-badge-top-right ${keyBadgeClass}">${keyBadgeText}</span>
           </div>
-          <button class="copy-script-btn" type="button">Copy Script</button>
+          <div class="card-body">
+            <div>
+              <div class="game-pill">🎮 ${escapeHtml(item.game || "Roblox")}</div>
+              <h3 class="script-card-title">${escapeHtml(item.title)}</h3>
+              ${item.desc ? `<p class="script-card-desc">${escapeHtml(item.desc)}</p>` : ""}
+            </div>
+            <div class="card-footer-meta">
+              <span class="author-name">${escapeHtml(item.author || "LFSHub")}</span>
+              <span class="stats-pair">
+                <span>👁 ${formatCount(item.views)}</span>
+                <span>★ ${formatCount(item.likes)}</span>
+              </span>
+            </div>
+          </div>
         `;
 
-        const btn = card.querySelector(".copy-script-btn");
-        btn.addEventListener("click", async () => {
-          try {
-            await navigator.clipboard.writeText(item.code);
-            btn.textContent = "Copied!";
-            setTimeout(() => {
-              btn.textContent = "Copy Script";
-            }, 1400);
-          } catch {
-            btn.textContent = "Copy Failed";
-          }
-        });
-
+        card.addEventListener("click", () => openScriptModal(item));
         scriptsGrid.appendChild(card);
       });
     }
 
-    scriptSearchInput.addEventListener("input", (e) => {
-      renderScripts(e.target.value);
+    filterChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        filterChips.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeFilter = chip.dataset.filter;
+        renderScripts();
+      });
     });
 
+    scriptSearchInput.addEventListener("input", renderScripts);
+    scriptSortSelect.addEventListener("change", renderScripts);
+
+    // Optional external JSON loader
+    if (SCRIPTS_JSON_URL) {
+      fetch(SCRIPTS_JSON_URL)
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error("JSON load failed"))))
+        .then((jsonData) => {
+          if (Array.isArray(jsonData) && jsonData.length > 0) {
+            ROBLOX_SCRIPTS = jsonData;
+            renderScripts();
+          }
+        })
+        .catch(() => {
+          // Fallback to inline ROBLOX_SCRIPTS
+        });
+    }
+
     renderScripts();
+
+    // Script Detail Modal
+    const scriptModal = document.getElementById("scriptModal");
+    const modalGame = document.getElementById("modalGame");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalCode = document.getElementById("modalCode");
+    const modalCopyBtn = document.getElementById("modalCopyBtn");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalCloseBottomBtn = document.getElementById("modalCloseBottomBtn");
+
+    let activeModalCode = "";
+
+    function openScriptModal(item) {
+      activeModalCode = item.code || "";
+      modalGame.textContent = `🎮 ${item.game || "Roblox"} • ${item.author || "LFSHub"}`;
+      modalTitle.textContent = item.title || "Script";
+      modalDesc.textContent = item.desc || "Click copy below to get the script.";
+      modalCode.textContent = activeModalCode;
+      modalCopyBtn.textContent = "Copy Script";
+      scriptModal.classList.add("open");
+    }
+
+    function closeScriptModal() {
+      scriptModal.classList.remove("open");
+    }
+
+    modalCopyBtn.addEventListener("click", async () => {
+      if (!activeModalCode) return;
+      try {
+        await navigator.clipboard.writeText(activeModalCode);
+        modalCopyBtn.textContent = "Copied!";
+        setTimeout(() => (modalCopyBtn.textContent = "Copy Script"), 1400);
+      } catch {
+        modalCopyBtn.textContent = "Copy Failed";
+      }
+    });
+
+    closeModalBtn.addEventListener("click", closeScriptModal);
+    modalCloseBottomBtn.addEventListener("click", closeScriptModal);
+    scriptModal.addEventListener("click", (e) => {
+      if (e.target === scriptModal) closeScriptModal();
+    });
 
     // YouTube Background Music (Starts at 0s, 5% volume)
     const musicToggleBtn = document.getElementById("musicToggleBtn");
